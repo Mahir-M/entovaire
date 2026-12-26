@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1218">
 <title>Entovaire | Less admin for busy businesses</title>
 <meta name="description" content="We help businesses in Manchester and London cut the admin that eats their day, using simple automation.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;0,800;0,900;1,900&family=Gochi+Hand&display=swap">
 <style>
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-:root{color-scheme:light;--ink:#0d1218;--white:#f8f6f2;--soft:#3c4651;--ac:#f4572c;--slate:#18202a;--sand:#e7e2d8;--cut:clamp(36px,9vw,130px)}
+:root{color-scheme:light;--ink:#0d1218;--white:#f8f6f2;--soft:#3c4651;--ac:#f4572c;--slate:#18202a;--sand:#e7e2d8;--cut:7.5vw}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{background:var(--ink);color:#fff;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure,dl,dd{margin:0}
 h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(42px,5.4vw,80px);line-height:.98}
+h1{font-size:clamp(42px,5.5vw,96px);line-height:.98;letter-spacing:-.035em}h1 em{color:var(--ac);white-space:nowrap}h1 u{position:relative;text-decoration:none}h1 svg{position:absolute;left:-4%;bottom:-.13em;width:108%;height:.17em;overflow:visible}
 h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;font-weight:800;line-height:1.2}
 a{color:inherit}
-.in{max-width:1320px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1720px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .btn{display:inline-block;min-height:44px;padding:16px 28px;border:0;border-radius:99px;background:var(--ac);color:var(--ink);font:800 18px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#ff7048}
 :is(a,button,input,textarea,summary):focus-visible{outline:3px solid #2f7dff;outline-offset:3px}
 /* top */
-.hero{position:relative;overflow:hidden;min-height:clamp(620px,54vw,900px);padding-bottom:calc(var(--cut) + 40px)}
-.hero>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:75% 100%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
-.hero::after{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(#0d1218e6,#0d121800)}
+.hero{position:relative;overflow:hidden;min-height:max(51vw,600px)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#0d1218b3,#0d121800)}
 .hero .in{position:relative;z-index:1}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:24px}
 .logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-weight:500}
 nav a{padding:11px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav a:last-child{padding:9px 20px;border:2px solid #fff;border-radius:99px;font-weight:700}
-.pitch{max-width:600px;padding-top:clamp(24px,3.4vw,56px);display:grid;gap:24px;justify-items:start}
-.pitch p{text-wrap:pretty;font-size:19px;color:#dde2e7;max-width:400px}
+.pitch{max-width:46vw;padding-top:clamp(8px,2.4vw,56px);display:grid;gap:clamp(14px,1.7vw,30px);justify-items:start}
+.pitch p{text-wrap:pretty;font-size:clamp(16px,1.3vw,22px);line-height:1.5;color:#dde2e7;max-width:24em}
 /* white */
 main{position:relative;margin-top:calc(-1*var(--cut));padding-block:calc(var(--cut) + clamp(56px,6vw,90px));background:var(--white);color:var(--ink);clip-path:polygon(0 0,100% var(--cut),100% 100%,0 calc(100% - var(--cut)))}
 main p{color:var(--soft)}main p strong{color:var(--ink)}
 main>section+section{margin-top:clamp(80px,9vw,136px)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,96px);align-items:center}
-.top{align-items:start}.stackd{display:grid;gap:18px}.lead{font-size:19px;max-width:560px}
+.top{align-items:start}.route{width:100%;height:auto}.stackd{display:grid;gap:18px}.lead{font-size:19px;max-width:560px}
 .fixes{margin-top:36px;border-top:2px solid var(--ink)}
 .fixes div{display:grid;grid-template-columns:1fr 1fr;gap:4px clamp(32px,6vw,96px);padding:18px 0;border-bottom:1px solid #cfc9bd}
 .fixes dt{font:26px/1.25 'Gochi Hand',cursive}.fixes dd{font-weight:700;font-size:19px}
@@ -83,10 +84,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
 footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;border:0;border-radius:18px;color:var(--ink);background:#fff}
 dialog::backdrop{background:#000b}dialog p{margin:12px 0}
-@media(max-width:900px){
+@media(max-width:1100px){
 .two,.vids,.ba,.fixes div{grid-template-columns:minmax(0,1fr)}
-.hero{min-height:0;padding-bottom:0}
-.hero>img{position:relative;display:block;width:calc(100% + 14vw);height:auto;aspect-ratio:1594/1139;max-width:none;margin:-10px 0 0 -14vw;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+.hero{min-height:0}
+.hero img{position:relative;display:block;height:auto;margin-top:-26px;-webkit-mask:linear-gradient(#0000,#000 17%);mask:linear-gradient(#0000,#000 17%)}
+h1{font-size:clamp(44px,13.2vw,92px)}.pitch{padding-top:14px;gap:20px}.pitch p{font-size:clamp(17px,2.4vw,21px)}
+.route{max-width:560px}
 .pitch{max-width:none}nav a:not(:last-child){display:none}nav a:last-child{white-space:nowrap;padding-inline:14px;font-size:16px}header{gap:10px}.logo{gap:8px;font-size:clamp(23px,6.4vw,28px)}.logo svg{width:28px}.vids figure+figure .vid{aspect-ratio:16/9}
 .fixes dd::before{content:"→ "}
 }
@@ -102,19 +105,20 @@ dialog::backdrop{background:#000b}dialog p{margin:12px 0}
 <nav aria-label="Main"><a href="#try">Try it</a><a href="#cost">What it costs you</a><a href="#work">Our work</a><a href="#story">Our story</a><a href="#book">Book a free chat</a></nav>
 </header>
 <div class="pitch">
-<h1>Less admin.<br>More running<br>your business.</h1>
+<h1>Less admin.<br><em><u>More<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9C28 3 66 2 99 5" fill="none" stroke="#f4572c" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></u> running</em><br>your business.</h1>
 <p>We help businesses in Manchester and London cut the admin that eats their day, using simple automation. So you can get back to the work that pays.</p>
 <a class="btn" href="#book">Book a free 20-minute chat</a>
 </div>
 </div>
-<img src="hero.jpg" width="1594" height="1559" alt="A crumpled handwritten to-do list on a desk, with an arrow to a phone that says Automations in place.">
+<picture><source media="(max-width:1100px)" srcset="hero-phone.jpg" width="1338" height="1210"><img src="hero.jpg" width="2304" height="1188" alt="A crumpled handwritten to-do list on a desk, with an arrow to a phone that says Automations in place."></picture>
 </div>
 
 <main>
 <section class="in">
 <div class="two">
-<h2>Straight-talking automation for busy businesses.</h2>
-<p class="lead">We fix one thing at a time, do the hard work for you, and explain it all in <strong>plain English.</strong></p>
+<div class="stackd"><h2>Straight-talking automation for busy businesses.</h2>
+<p class="lead">We fix one thing at a time, do the hard work for you, and explain it all in <strong>plain English.</strong></p></div>
+<svg class="route" viewBox="0 0 690 184" role="img" aria-label="Manchester and London, joined by a line"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#f4572c" stroke-width="4.5" d="M14 120C40 102 66 97 92 97M168 104C196 62 244 54 290 57C370 62 430 108 545 108M577 108C612 107 645 96 672 84"/><path stroke="#0d1218" stroke-width="3" d="M112 126V42L116 54H132L136 42V126M116 54L124 17L132 54M119 88V63M124 88V63M129 88V63M118 126V111Q118 104 124 101Q130 104 130 111V126M94 128V92L99 77L103 92V126M103 95H112M103 111H112M136 98L140 79L144 94V126M144 100L155 106H167V126M562 27L553 46H571ZM562 27V18M553 46V54H571V46M553 54L547 66H577L571 54M545 66H579V92H545ZM548 92V133M576 92V133M555 99V128M560 99V128M565 99V128M570 99V128M562 79V73"/><circle cx="562" cy="79" r="8.5" stroke="#0d1218" stroke-width="3"/></g><g font-family="'Gochi Hand',cursive" font-size="34" fill="#0d1218"><text transform="rotate(-6 90 166)" x="74" y="168">Manchester</text><text transform="rotate(-6 562 166)" x="520" y="170">London</text></g></svg>
 </div>
 <dl class="fixes">
 <div><dt>“I can’t answer when I’m on a job.”</dt><dd>A receptionist that picks up when you can’t</dd></div>
