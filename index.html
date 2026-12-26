@@ -44,12 +44,9 @@ h1{font-size:clamp(46px,6vw,78px);line-height:.98}h1 em{color:var(--ac);white-sp
 .choose{display:grid;justify-items:center;gap:10px}.choose>p{color:#fff;font-weight:700;font-size:17px}
 .pick{display:flex;gap:4px;padding:5px;border-radius:99px;background:#27303a}.pick button{min-height:46px;padding:8px 19px;border:0;border-radius:99px;background:none;color:#fff;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer}.pick button:hover{background:#37424e}.pick button[aria-pressed=true]{background:var(--ac);color:var(--ink)}
 .cap{display:flex;align-items:center;gap:6px 14px;margin-block:-6px -10px;font-size:15px;color:#b4bdc6}.cap button{min-height:44px;padding:0;border:0;background:none;color:#fff;font:700 15px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.fix{padding-block:88px;}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.three>div{display:grid;gap:8px;align-content:start}
-.three>div{padding:26px;border-radius:22px;background:var(--pale)}.three h3{font-size:24px}.three p{font-size:17px;line-height:1.5}.three .us{color:var(--ink);font-weight:600}
-.pic{height:206px;margin-bottom:14px;padding:18px;border-radius:14px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:15.5px;line-height:1.35}
-.b{max-width:90%;padding:9px 13px;border-radius:15px;background:#eeebe6;align-self:flex-start}.b.ai{background:var(--ac);align-self:flex-end;font-weight:500}.miss{align-self:center;font-size:14px;font-weight:700;color:var(--soft)}
-.ch{display:flex;gap:8px;align-self:flex-end}.ch i{padding:7px 15px;border:2px solid var(--ink);border-radius:99px;font-style:normal;font-weight:700}.ch i:first-child{background:var(--ink);color:#fff}
-.new{padding:9px 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}.ck{display:flex;justify-content:space-between;padding:7px 14px;border-radius:10px;background:#eeebe6;font-weight:600}.ck::after{content:"";width:14px;height:8px;margin-top:5px;border:solid #d13f16;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.fix{padding-block:88px;}
+.ba{margin-top:36px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,var(--pale) 50%,var(--night) 50%)}.ba dl{margin:0}.bh,.ba dl>div{display:grid;grid-template-columns:1fr 1fr}.bh b{padding:28px 40px 6px;font-size:17px;color:var(--soft)}.bh b+b{color:#ff8a66}
+.ba dt,.ba dd{margin:0 40px;padding:24px 0}.ba dt{display:flex;align-items:center;font:30px/1.25 'Gochi Hand',cursive}.ba dd{color:#d3d9df;font-size:17px;line-height:1.5}.ba dd b{display:block;margin-bottom:3px;color:#fff;font-size:22px;font-weight:800;line-height:1.3}.ba dl>div+div dt{border-top:1px solid #d9d4cb}.ba dl>div+div dd{border-top:1px solid #2f3944}.ba dl>div:last-child>*{padding-bottom:34px}
 .how{padding-block:0 88px}.steps{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}.steps li{counter-increment:s;padding-top:20px;border-top:3px solid var(--ink)}.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:38px;margin-bottom:16px;border-radius:7px;background:var(--ac);font-size:20px;font-weight:900;transform:skewX(-14deg)}.steps h3{font-size:20px;margin-bottom:6px}.steps p{font-size:17px;line-height:1.5}
 .cost{padding-block:80px;background:var(--pale)}.cost .in>p{margin-top:12px}.calc{display:grid;grid-template-columns:1.35fr 1fr;margin-top:32px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 12px 34px #14181d12}.sl{display:grid;gap:12px;padding:36px 38px}.cost label{display:grid;grid-template-columns:1fr auto;font-weight:700}.cost output{font-weight:900}input[type=range]{grid-column:1/-1;width:100%;height:42px;margin:0;accent-color:var(--ac);cursor:pointer}
 .res{display:grid;gap:20px;align-content:center;justify-items:start;padding:36px 38px;background:var(--night)}.res p{color:#d3d9df;font-size:17px}.big{display:block;font-size:clamp(54px,5.4vw,70px);font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#fff}.res small{font-size:15px;line-height:1.45;color:#b4bdc6}
@@ -59,13 +56,13 @@ h1{font-size:clamp(46px,6vw,78px);line-height:.98}h1 em{color:var(--ac);white-sp
 form{display:grid;gap:18px}form .pair{display:grid;gap:18px}form label{display:grid;gap:7px;font-weight:700}form input,form textarea{width:100%;min-height:54px;padding:13px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:500 18px/1.4 Figtree,system-ui,sans-serif}form p{font-size:16px}#said{color:var(--ink);font-weight:700}#said:empty{display:none}.hp{position:absolute;left:-9999px}
 footer{background:var(--night);border-top:1px solid #2a333d}footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;padding-block:26px;font-size:16px;color:#b4bdc6}footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;border:0;border-radius:18px;color:var(--ink);background:#fff}dialog::backdrop{background:#14181d99}dialog p{margin:12px 0}
-@media(max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.three>div{grid-template-columns:260px 1fr;gap:4px 26px;align-items:start}.pic{grid-row:1/4;margin:0;height:auto;min-height:190px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
 .two,.story,.calc{grid-template-columns:minmax(0,1fr)}.two{gap:48px}.hero{padding-block:18px 60px}nav a:not(:last-child){display:none}h1{font-size:clamp(44px,13vw,84px)}.pitch p{font-size:19px}
 .fix,.story,.book,.cost{padding-block:60px}.how{padding-block:0 60px}.sl,.res{padding:28px 24px}
 }
 @media(max-width:600px){.pitch .btn,#send{width:100%}.choose{width:100%}.pick{width:100%}.pick button{flex:1;padding:8px 4px;font-size:16px}.stage::before{inset:54px -40px 40px}.toast{left:-32px}
-.three{gap:20px}.three>div{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px}.pic{grid-row:auto;margin-bottom:10px;min-height:170px}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding-block:18px;border-top:1px solid #d9d4cb}.steps li::before{grid-row:span 2;margin:2px 0 0}}
+.ba{display:grid;background:none;border-radius:0;overflow:visible;margin-top:28px}.bh{display:none}.ba dl{display:grid;gap:18px}.ba dl>div{grid-template-columns:minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(var(--pale) 30px,var(--night) 30px)}.ba dl>div>dt,.ba dl>div>dd,.ba dl>div:last-child>*{margin:0;padding:18px 20px;border:0}.ba dt{background:var(--pale);font-size:27px}.ba dd b{font-size:20px}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding-block:18px;border-top:1px solid #d9d4cb}.steps li::before{grid-row:span 2;margin:2px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -94,11 +91,13 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 <main>
 <section class="in fix" id="fix">
 <h2>What we take off your plate</h2>
-<div class="three">
-<div><div class="pic" aria-hidden="true"><span class="miss">Missed call, 09:42</span><span class="b ai">Sorry we missed you. What do you need?</span><span class="b">Can you fix a tap this week?</span></div><h3>Missed calls</h3><p>You’re on a job, the phone rings out, and they try the next business.</p><p class="us">AI answers as your business and books them in. Or it texts them back, if they’d rather type.</p></div>
-<div><div class="pic" aria-hidden="true"><span class="b ai">Your appointment is tomorrow at 2pm. Still OK?</span><span class="ch"><i>Yes</i><i>Move it</i></span></div><h3>No-shows</h3><p>People forget, and that slot could have gone to someone else.</p><p class="us">A reminder goes out the day before. They confirm or move it, and your diary updates.</p></div>
-<div><div class="pic" aria-hidden="true"><span class="new">New booking</span><span class="ck">Calendar</span><span class="ck">Customer list</span><span class="ck">Invoice</span></div><h3>Repeated admin</h3><p>The same details go in the diary, the spreadsheet and the invoice.</p><p class="us">Put it in once. We connect the tools you already use, so it lands everywhere it’s needed.</p></div>
-</div>
+<div class="ba"><div class="bh" aria-hidden="true"><b>How it is now</b><b>With Entovaire</b></div>
+<dl>
+<div><dt>“I can’t answer when I’m on a job.”</dt><dd><b>AI picks up for you</b>It answers as your business and books them in. Or it texts them back, if they’d rather type.</dd></div>
+<div><dt>“People don’t turn up.”</dt><dd><b>Reminders go out on their own</b>Customers confirm or move it by text, and your diary updates.</dd></div>
+<div><dt>“I send quotes and hear nothing.”</dt><dd><b>Follow-ups send themselves</b>A polite nudge goes out after a few days, and stops when they reply.</dd></div>
+<div><dt>“I type everything twice.”</dt><dd><b>You put it in once</b>We connect the tools you already use, so it lands everywhere it’s needed.</dd></div>
+</dl></div>
 </section>
 
 <section class="in how" id="how">
