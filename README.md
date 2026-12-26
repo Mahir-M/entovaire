@@ -14,4 +14,4 @@ Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to p
 
 ## Earlier versions
 
-The version with the desk photo, cost calculator, video spaces, project example and questions is in the history at commit `c612547`.
+The version with the desk photo, video spaces, project example and questions is in the history at commit `c612547`.
