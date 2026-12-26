@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entovaire | Less admin for busy businesses</title>
+<meta name="description" content="We help businesses in Manchester and London cut the admin that eats their day, using simple automation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;0,800;0,900;1,900&family=Gochi+Hand&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#0d1218;--white:#f8f6f2;--soft:#3c4651;--ac:#f4572c;--slate:#18202a;--sand:#e7e2d8;--cut:clamp(36px,9vw,130px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--ink);color:#fff;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(42px,5.4vw,80px);line-height:.98}
+h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;font-weight:800;line-height:1.2}
+a{color:inherit}
+.in{max-width:1320px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-block;min-height:44px;padding:16px 28px;border:0;border-radius:99px;background:var(--ac);color:var(--ink);font:800 18px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff7048}
+:is(a,button,input,textarea,summary):focus-visible{outline:3px solid #2f7dff;outline-offset:3px}
+/* top */
+.hero{position:relative;overflow:hidden;min-height:clamp(620px,54vw,900px);padding-bottom:calc(var(--cut) + 40px)}
+.hero>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:75% 100%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(#0d1218e6,#0d121800)}
+.hero .in{position:relative;z-index:1}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:24px}
+.logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-weight:500}
+nav a{padding:11px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:last-child{padding:9px 20px;border:2px solid #fff;border-radius:99px;font-weight:700}
+.pitch{max-width:600px;padding-top:clamp(24px,3.4vw,56px);display:grid;gap:24px;justify-items:start}
+.pitch p{text-wrap:pretty;font-size:19px;color:#dde2e7;max-width:400px}
+/* white */
+main{position:relative;margin-top:calc(-1*var(--cut));padding-block:calc(var(--cut) + clamp(56px,6vw,90px));background:var(--white);color:var(--ink);clip-path:polygon(0 0,100% var(--cut),100% 100%,0 calc(100% - var(--cut)))}
+main p{color:var(--soft)}main p strong{color:var(--ink)}
+main>section+section{margin-top:clamp(80px,9vw,136px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,96px);align-items:center}
+.top{align-items:start}.stackd{display:grid;gap:18px}.lead{font-size:19px;max-width:560px}
+.fixes{margin-top:36px;border-top:2px solid var(--ink)}
+.fixes div{display:grid;grid-template-columns:1fr 1fr;gap:4px clamp(32px,6vw,96px);padding:18px 0;border-bottom:1px solid #cfc9bd}
+.fixes dt{font:26px/1.25 'Gochi Hand',cursive}.fixes dd{font-weight:700;font-size:19px}
+/* demo */
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick button{min-height:44px;padding:8px 20px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+.phone{justify-self:center;width:100%;max-width:400px;padding:12px;border-radius:44px;background:#05080b;box-shadow:18px 22px 0 var(--sand)}
+.scr{height:640px;border-radius:33px;background:#fff;padding:20px 16px;display:flex;flex-direction:column}
+.scr header{padding:0 0 12px;border-bottom:1px solid #dcdcdc;display:block;text-align:center;font-weight:800;line-height:1.3}
+.scr header small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px;margin:0;list-style:none;font-size:16px;line-height:1.35}
+#chat li{max-width:84%;padding:9px 13px;border-radius:16px;background:#e9ecef;align-self:flex-start}
+#chat li.ai{background:var(--ink);color:#fff;align-self:flex-end}
+#chat li.ok{align-self:stretch;max-width:none;background:#ffe1d6;font-weight:700}
+/* videos */
+.vids{display:grid;grid-template-columns:2.1fr 1fr;gap:28px;margin-top:32px;align-items:start}
+.vid{display:grid;place-content:center;justify-items:center;gap:14px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--slate);color:#fff;font-weight:700}
+.vids figure+figure .vid{aspect-ratio:1.0}
+.vid svg{width:78px}.vid video{width:100%;height:100%;object-fit:cover;grid-area:1/1}
+figcaption{margin-top:12px;color:var(--soft)}figcaption b{color:var(--ink)}
+/* sums */
+.sum{background:var(--ink);color:#fff;padding-block:clamp(48px,6vw,84px)}
+.sum p{color:#dde2e7}.sum p strong,.big{color:#fff}
+.sum label{display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-weight:700}
+.sum output{font-weight:900}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--ac);cursor:pointer}
+.big{display:block;font-size:clamp(54px,8vw,108px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.ba{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-radius:18px;overflow:hidden}
+.ba div{padding:clamp(24px,4vw,48px);display:grid;gap:14px;align-content:start;background:var(--sand)}
+.ba div+div{background:var(--ink);color:#fff}.ba div+div p{color:#fff;font-size:22px;font-weight:700;line-height:1.4}
+.ba div:first-child p{font:27px/1.4 'Gochi Hand',cursive;color:var(--ink)}
+details{border-bottom:1px solid #cfc9bd}summary{padding:18px 0;font-size:20px;font-weight:800;cursor:pointer}details p{padding:0 0 20px;max-width:600px}
+.quote{font-size:25px;line-height:1.3;font-weight:800}
+/* contact */
+#book{padding-block:clamp(48px,6vw,84px)}
+#book p{color:#dde2e7}
+form{display:grid;gap:18px}form label{display:grid;gap:7px;font-weight:700}
+form input,form textarea{width:100%;min-height:54px;padding:13px 16px;border:0;border-radius:10px;background:#fff;color:var(--ink);font:500 17px/1.4 Figtree,system-ui,sans-serif}
+#said{font-weight:700;min-height:1.5em}.hp{position:absolute;left:-9999px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:24px 40px;color:#b8c0c9}
+footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;border:0;border-radius:18px;color:var(--ink);background:#fff}
+dialog::backdrop{background:#000b}dialog p{margin:12px 0}
+@media(max-width:900px){
+.two,.vids,.ba,.fixes div{grid-template-columns:minmax(0,1fr)}
+.hero{min-height:0;padding-bottom:0}
+.hero>img{position:relative;display:block;width:calc(100% + 14vw);height:auto;aspect-ratio:1594/1139;max-width:none;margin:-10px 0 0 -14vw;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+.pitch{max-width:none}nav a:not(:last-child){display:none}nav a:last-child{white-space:nowrap;padding-inline:14px;font-size:16px}header{gap:10px}.logo{gap:8px;font-size:clamp(23px,6.4vw,28px)}.logo svg{width:28px}.vids figure+figure .vid{aspect-ratio:16/9}
+.fixes dd::before{content:"→ "}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero" id="top">
+<div class="in">
+<header>
+<a class="logo" href="#top"><svg width="34" height="30" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>Entovaire</a>
+<nav aria-label="Main"><a href="#try">Try it</a><a href="#cost">What it costs you</a><a href="#work">Our work</a><a href="#story">Our story</a><a href="#book">Book a free chat</a></nav>
+</header>
+<div class="pitch">
+<h1>Less admin.<br>More running<br>your business.</h1>
+<p>We help businesses in Manchester and London cut the admin that eats their day, using simple automation. So you can get back to the work that pays.</p>
+<a class="btn" href="#book">Book a free 20-minute chat</a>
+</div>
+</div>
+<img src="hero.jpg" width="1594" height="1559" alt="A crumpled handwritten to-do list on a desk, with an arrow to a phone that says Automations in place.">
+</div>
+
+<main>
+<section class="in">
+<div class="two">
+<h2>Straight-talking automation for busy businesses.</h2>
+<p class="lead">We fix one thing at a time, do the hard work for you, and explain it all in <strong>plain English.</strong></p>
+</div>
+<dl class="fixes">
+<div><dt>“I can’t answer when I’m on a job.”</dt><dd>A receptionist that picks up when you can’t</dd></div>
+<div><dt>“People don’t turn up.”</dt><dd>Reminders, with an easy way to rearrange</dd></div>
+<div><dt>“I send quotes and hear nothing.”</dt><dd>Follow-ups that send themselves</dd></div>
+<div><dt>“I type everything twice.”</dt><dd>Your systems, joined up</dd></div>
+</dl>
+</section>
+
+<section class="in two" id="try">
+<div class="stackd">
+<h2>You’re busy. The phone rings. Then what?</h2>
+<p class="lead">Pick a business and see how our AI receptionist could handle a call you’d have missed.</p>
+<div class="pick" id="pick" role="group" aria-label="Type of business"></div>
+<button class="btn" id="play" type="button" style="justify-self:start">Play the call</button>
+<p>This is an example we wrote, not a real customer. The receptionist always says it’s an AI, and can pass callers to a person.</p>
+</div>
+<div class="phone"><div class="scr"><header><span id="who"></span><small>Call answered by AI receptionist</small></header><ul id="chat" tabindex="0" aria-label="Example call" aria-live="polite"></ul></div></div>
+</section>
+
+<section class="in" id="watch">
+<h2>Watch it work.</h2>
+<div class="vids">
+<figure><div class="vid" data-video="0"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#f4572c"/><path d="M32 24L58 40L32 56Z" fill="#0d1218"/></svg>Demo video coming soon</div><figcaption><b>Answering a missed call.</b> Nobody’s free, and the job still gets booked.</figcaption></figure>
+<figure><div class="vid" data-video="1"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#fff"/><path d="M32 24L58 40L32 56Z" fill="#0d1218"/></svg>Demo video coming soon</div><figcaption><b>Reminding a customer.</b> A text goes out before the appointment.</figcaption></figure>
+</div>
+</section>
+
+<section class="sum" id="cost">
+<div class="in two">
+<div class="stackd">
+<h2>What is it costing you?</h2>
+<p>Move the sliders to match your week.</p>
+<label for="r-calls">Calls you miss a week<output id="o-calls"></output><input type="range" id="r-calls" min="0" max="50" value="5"></label>
+<label for="r-win">How many in 10 would have booked<output id="o-win"></output><input type="range" id="r-win" min="0" max="10" value="2"></label>
+<label for="r-val">What a typical job is worth<output id="o-val"></output><input type="range" id="r-val" min="10" max="1000" step="10" value="150"></label>
+<label for="r-adm">Hours of admin a week<output id="o-adm"></output><input type="range" id="r-adm" min="0" max="40" value="6"></label>
+</div>
+<div class="stackd" aria-live="polite">
+<p><b class="big" id="money"></b><strong>in missed jobs a month</strong></p>
+<p><b class="big" id="hours"></b><strong>hours of admin a year</strong></p>
+<p>A rough estimate from your own numbers, not a promise of what we’d save you.</p>
+<button class="btn" id="use" type="button" style="justify-self:start">Talk to us about it</button>
+</div>
+</div>
+</section>
+
+<section class="in" id="work">
+<div class="stackd"><h2>Visitor check-in for a secure site</h2><p class="lead">Concept project, not implemented. It shows how we think.</p></div>
+<div class="ba">
+<div><h3>Before, by hand</h3><p>Look up the engineer. Check them against the database. Type in the booking. Write the email. Do it again for the next one.</p></div>
+<div><h3>After, on its own</h3><p>The engineer is checked, booked in and emailed automatically. A person only steps in when something doesn’t match.</p></div>
+</div>
+</section>
+
+<section class="in two top" id="story">
+<h2>We’d seen good people buried in admin.</h2>
+<div class="stackd">
+<p>Mahir worked in property, then as an energy mentor. The jobs were different, but the problem was the same: more customers needing help than anyone had time to answer. Meanwhile, hours went on old spreadsheets and typing things in by hand.</p>
+<p class="quote"><strong>The people weren’t the problem. The way the work was set up was.</strong></p>
+<p>That’s why we started Entovaire. We look at how your business runs, find what’s slowing you down, and fix one thing at a time.</p>
+</div>
+</section>
+
+<section class="in two top">
+<h2>Fair questions.</h2>
+<div>
+<details open><summary>What happens in the free chat?</summary><p>You tell us what’s eating your time, and we ask how you handle it now. Then we’ll suggest the one fix we think would help you most.</p></details>
+<details><summary>Do I need to change my phone number?</summary><p>Usually not. Your provider can normally forward the calls you miss, and you can switch that off again.</p></details>
+<details><summary>Will it work with the software I use?</summary><p>It depends on the software. We’ll check before we promise anything.</p></details>
+<details><summary>Is this going to replace my staff?</summary><p>That’s not the aim. It takes the repetitive jobs, so your people can look after customers.</p></details>
+<details><summary>Can I try it first?</summary><p>Yes. We suggest one fix, agree what success looks like, and you try it for two weeks.</p></details>
+</div>
+</section>
+</main>
+
+<section id="book"><div class="in two top">
+<div class="stackd">
+<h2>What’s eating your time?</h2>
+<p class="lead">Tell us in a sentence. We’ll ring you for a free 20-minute chat. No hard sell.</p>
+<p id="direct"></p>
+</div>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" id="form">
+<input type="hidden" name="form-name" value="contact">
+<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+<label for="f-phone">Phone number<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+<label for="f-msg">What’s eating your time?<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+<p>We’ll only use this to get back to you.</p>
+<button class="btn" id="send" style="justify-self:start">Book my free chat</button>
+<p id="said" role="status"></p>
+</form>
+</div></section>
+<footer class="in"><span>Entovaire. Manchester and London.</span><button type="button" id="priv">Privacy notice</button></footer>
+
+<dialog id="pd" aria-labelledby="pt">
+<h3 id="pt">Privacy notice</h3>
+<p>Entovaire runs this website and is responsible for the details you send through it.</p>
+<p><b>What we collect:</b> your name, phone number and message.</p>
+<p><b>Why:</b> to reply to you and arrange a chat. Our legal basis is our legitimate interest in answering people who contact us.</p>
+<p><b>Who sees it:</b> us, and the company that hosts this website and its form. We don’t sell your details.</p>
+<p><b>How long we keep it:</b> up to 12 months after we last speak, unless you become a client.</p>
+<p><b>Your rights:</b> you can ask to see, correct or delete your details, or object to us using them. <span id="pc"></span> You can also complain to the Information Commissioner’s Office at ico.org.uk.</p>
+<button class="btn" type="button" id="pclose">Close</button>
+</dialog>
+
+<script>
+{
+/* ---- Fill these in. Blank ones stay hidden on the page. ---- */
+const PHONE = '', EMAIL = '';
+const VIDEOS = ['', '']; // e.g. 'call-demo.mp4', 'reminder-demo.mp4'
+/* ------------------------------------------------------------ */
+const $ = id => document.getElementById(id);
+const CALLS = {
+ Plumber: ['Example Plumbing', [['ai','Hi, you’re through to Example Plumbing. I’m an AI assistant. How can I help?'],['','My kitchen tap won’t stop dripping.'],['ai','Sorry to hear that. Is water leaking anywhere else, or just from the tap?'],['','Just the tap.'],['ai','Got it. I can offer Tuesday at 10am or Wednesday at 2pm.'],['','Tuesday’s good.'],['ai','You’re booked for Tuesday at 10am. I’ll text you to confirm.'],['ok','Job booked. The plumber never put down the spanner.']]],
+ Salon: ['Example Salon', [['ai','Hi, you’re through to Example Salon. I’m an AI assistant. How can I help?'],['','I need to move my cut on Friday.'],['ai','No problem. What name is it under?'],['','Priya.'],['ai','Thanks, Priya. I can do Saturday at 11am or Monday at 5pm.'],['','Saturday, please.'],['ai','That’s moved to Saturday at 11am. I’ll text you to confirm.'],['ok','Rearranged. Friday’s slot is free for someone else.']]],
+ Dentist: ['Example Dental', [['ai','Hi, you’re through to Example Dental. I’m an AI assistant. How can I help?'],['','I’d like to book a check-up.'],['ai','Of course. Have you been to us before?'],['','Yes, but not for a while.'],['ai','No problem. I can offer Thursday at 9am or Friday at 3pm.'],['','Friday, please.'],['ai','You’re booked for Friday at 3pm. I’ll text you to confirm.'],['ok','Check-up booked while reception was with a patient.']]],
+ Garage: ['Example Garage', [['ai','Hi, you’re through to Example Garage. I’m an AI assistant. How can I help?'],['','My brakes feel strange. Is it safe to drive?'],['ai','I can’t judge that over the phone, so please don’t drive it. I’ll put you through to a mechanic.'],['','Thank you.'],['ai','If they can’t pick up, I’ll mark this as urgent and ask them to ring you straight back.'],['ok','Urgent call passed straight to a person.']]]
+};
+let now = 'Plumber', timer;
+const li = ([k, t]) => { const e = document.createElement('li'); if (k) e.className = k; e.textContent = t; return e; };
+const show = play => {
+  clearTimeout(timer);
+  const [who, lines] = CALLS[now], c = $('chat');
+  $('who').textContent = who; c.replaceChildren();
+  $('pick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === now));
+  if (!play) { c.append(...lines.map(li)); c.scrollTop = 0; $('play').textContent = 'Play the call'; return; }
+  let i = 0; $('play').textContent = 'Start again';
+  const next = () => { c.append(li(lines[i++])); c.scrollTop = c.scrollHeight; if (i < lines.length) timer = setTimeout(next, 700 + lines[i - 1][1].length * 28); else $('play').textContent = 'Play it again'; };
+  next();
+};
+Object.keys(CALLS).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.onclick = () => { now = k; show(true); }; $('pick').append(b); });
+$('play').onclick = () => show(true); show(false);
+
+const n = id => +$(id).value, gbp = v => '£' + Math.round(v).toLocaleString('en-GB');
+const sums = () => {
+  $('o-calls').textContent = n('r-calls'); $('o-win').textContent = n('r-win'); $('o-val').textContent = gbp(n('r-val')); $('o-adm').textContent = n('r-adm');
+  $('money').textContent = gbp(n('r-calls') * n('r-win') / 10 * n('r-val') * 52 / 12);
+  $('hours').textContent = (n('r-adm') * 52).toLocaleString('en-GB');
+};
+['r-calls', 'r-win', 'r-val', 'r-adm'].forEach(id => $(id).oninput = sums); sums();
+$('use').onclick = () => {
+  if (!$('f-msg').value.trim()) $('f-msg').value = `We miss about ${n('r-calls')} calls a week and spend about ${n('r-adm')} hours a week on admin.`;
+  $('book').scrollIntoView(); $('f-name').focus({ preventScroll: true });
+};
+
+document.querySelectorAll('[data-video]').forEach(b => { const s = VIDEOS[b.dataset.video]; if (s) { const v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = s; b.replaceChildren(v); } });
+
+const link = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; return a; };
+if (PHONE) $('direct').append('Or ring us on ', link('tel:' + PHONE.replace(/\s/g, ''), PHONE), '. ');
+if (EMAIL) $('direct').append('Email ', link('mailto:' + EMAIL, EMAIL), '.');
+$('direct').hidden = !PHONE && !EMAIL;
+$('pc').textContent = EMAIL ? `Email ${EMAIL}.` : 'Use the form on this page.';
+
+$('form').onsubmit = async e => {
+  e.preventDefault(); const f = e.target, s = $('said');
+  if (location.protocol === 'file:' || /claude/.test(location.hostname)) { s.textContent = 'This is a preview, so nothing was sent. The form works once the site is live.'; return; }
+  $('send').disabled = true; s.textContent = 'Sending…';
+  try {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)) });
+    if (!r.ok) throw 0;
+    f.reset(); s.textContent = 'Got it, thanks. We’ll ring you soon.';
+  } catch { s.textContent = 'That didn’t send. Please try again in a minute.'; }
+  $('send').disabled = false;
+};
+$('priv').onclick = () => $('pd').showModal(); $('pclose').onclick = () => $('pd').close();
+}
+</script>
+</body>
+</html>
