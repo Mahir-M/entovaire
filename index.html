@@ -29,6 +29,7 @@ a{color:inherit}
 .hero .in{position:relative;z-index:1}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:24px}
 .logo{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.menu{display:none;position:relative}.menu summary{display:grid;place-items:center;width:48px;height:48px;margin-right:-10px;padding:0;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu{border:0}.menu div{position:absolute;right:-4px;top:54px;width:240px;padding:8px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 18px 40px #0008}.menu a{display:block;padding:13px 16px;border-radius:10px;font-size:18px;font-weight:700;text-decoration:none}.menu a:last-child{margin-top:4px;background:var(--ac);text-align:center}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-weight:500}
 nav a{padding:11px 0;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav a:last-child{padding:9px 20px;border:2px solid #fff;border-radius:99px;font-weight:700}
@@ -90,11 +91,19 @@ dialog::backdrop{background:#000b}dialog p{margin:12px 0}
 @media(max-width:1100px){
 .two,.vids,.ba,.fixes div{grid-template-columns:minmax(0,1fr)}
 :root{--w:100vw}.hero{min-height:0}
-.hero img{position:relative;left:0;display:block;width:100%;margin-top:-26px;-webkit-mask:linear-gradient(#0000,#000 17%);mask:linear-gradient(#0000,#000 17%)}
-h1{font-size:clamp(38px,11.8vw,76px)}.pitch{padding-top:14px;gap:20px}.pitch p{font-size:clamp(17px,2.4vw,21px)}
+.hero{padding-bottom:86vw}.hero::after{display:none}
+.hero img{top:auto;bottom:0;left:0;width:100%;-webkit-mask:none;mask:none}
+h1{font-size:clamp(40px,12.4vw,84px)}.pitch{padding-top:22px;gap:20px}.pitch p{font-size:clamp(17px,2.4vw,21px)}
 .route{justify-self:start;max-width:420px;margin-top:0}main{padding-top:calc(var(--cut) + 44px)}main .note{right:4px}.sheet{justify-self:start}
-.pitch{max-width:none}nav a:not(:last-child){display:none}nav a:last-child{white-space:nowrap;padding-inline:14px;font-size:16px}header{gap:10px}.logo{gap:8px;font-size:clamp(23px,6.4vw,28px)}.logo svg{width:28px}.vids figure+figure .vid{aspect-ratio:16/9}
+.pitch{max-width:none}nav{display:none}.menu{display:block}header{padding-block:18px;flex-wrap:nowrap}.logo{gap:8px;font-size:clamp(23px,6.4vw,28px)}.logo svg{width:28px}.vids figure+figure .vid{aspect-ratio:16/9}
 .fixes dd::before{content:"→ "}
+}
+@media(max-width:600px){
+.fixes dt{font-size:22px}.pick{gap:7px;flex-wrap:nowrap}.pick button{flex:1;padding:8px 4px;font-size:15px}
+#play,#use,#send,.pitch .btn{width:100%;text-align:center}
+main>section+section{margin-top:72px}.scr{height:628px;padding:18px 12px}.phone{max-width:340px;box-shadow:10px 14px 0 var(--sand)}#chat{font-size:14.5px;gap:8px}
+.vids{grid-template-columns:1fr 1fr;gap:12px}.vids .vid,.vids figure+figure .vid{aspect-ratio:1;text-align:center;font-size:14px;padding:8px}.vid svg{width:54px}figcaption{font-size:14px;line-height:1.4}figcaption b{display:block}
+.ba div:first-child p{font-size:24px}.ba div+div p{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -106,6 +115,7 @@ h1{font-size:clamp(38px,11.8vw,76px)}.pitch{padding-top:14px;gap:20px}.pitch p{f
 <header>
 <a class="logo" href="#top"><svg width="34" height="30" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>Entovaire</a>
 <nav aria-label="Main"><a href="#try">Try it</a><a href="#cost">What it costs you</a><a href="#work">Our work</a><a href="#story">Our story</a><a href="#book">Book a free chat</a></nav>
+<details class="menu" id="menu"><summary aria-label="Menu"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 2h24M1 9h24M1 16h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></summary><div><a href="#try">Try it</a><a href="#cost">What it costs you</a><a href="#work">Our work</a><a href="#story">Our story</a><a href="#book">Book a free chat</a></div></details>
 </header>
 <div class="pitch">
 <h1>Less admin.<br><em><u>More<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9C28 3 66 2 99 5" fill="none" stroke="#f4572c" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></u> running</em><br>your business.</h1>
@@ -113,7 +123,7 @@ h1{font-size:clamp(38px,11.8vw,76px)}.pitch{padding-top:14px;gap:20px}.pitch p{f
 <a class="btn" href="#book">Book a free 20-minute chat</a>
 </div>
 </div>
-<picture><source media="(max-width:1100px)" srcset="hero-phone.jpg" width="1338" height="1210"><img src="hero.jpg" width="3294" height="1320" alt="A crumpled handwritten to-do list on a desk, with an arrow to a phone that says Automations in place."></picture>
+<picture><source media="(max-width:1100px)" srcset="hero-phone.jpg" width="1235" height="2200"><img src="hero.jpg" width="3294" height="1320" alt="A crumpled handwritten to-do list on a desk, with an arrow to a phone that says Automations in place."></picture>
 </div>
 
 <main>
@@ -170,7 +180,7 @@ h1{font-size:clamp(38px,11.8vw,76px)}.pitch{padding-top:14px;gap:20px}.pitch p{f
 </section>
 
 <section class="in" id="work">
-<div class="stackd"><h2>Visitor check-in for a secure site</h2><p class="lead">Concept project, not implemented. It shows how we think.</p></div>
+<div class="stackd"><h2>Visitor check‑in for a secure site</h2><p class="lead">Concept project, not implemented. It shows how we think.</p></div>
 <div class="ba">
 <div><h3>Before, by hand</h3><p>Look up the engineer. Check them against the database. Type in the booking. Write the email. Do it again for the next one.</p></div>
 <div><h3>After, on its own</h3><p>The engineer is checked, booked in and emailed automatically. A person only steps in when something doesn’t match.</p></div>
@@ -296,6 +306,8 @@ $('form').onsubmit = async e => {
   } catch { s.textContent = 'That didn’t send. Please try again in a minute.'; }
   $('send').disabled = false;
 };
+$('menu').onclick = e => { if (e.target.closest('a')) $('menu').open = false; };
+document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').open = false; });
 $('priv').onclick = () => $('pd').showModal(); $('pclose').onclick = () => $('pd').close();
 }
 </script>
