@@ -12,4 +12,6 @@ Near the bottom of `index.html`, fill in `PHONE`, `EMAIL` and `VIDEOS`. Blank on
 
 ## Hosting
 
-The contact form is set up for Netlify Forms, so it needs to be hosted on Netlify with form detection turned on. It won't send messages on GitHub Pages.
+Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to publish, and `.assetsignore` lists the ones to leave out.
+
+The contact form isn't connected to anything on Cloudflare yet, so messages won't send.
