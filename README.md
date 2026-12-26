@@ -1,17 +1,17 @@
 # Entovaire website
 
-A one-page website in plain HTML, with no build step.
+A short one-page website in plain HTML, with no build step. Everything is in `index.html`.
 
-- `index.html`: the whole site
-- `hero.jpg`: the photo at the top
-- `hero-phone.jpg`: the same photo, cropped for phones and tablets
+## Before sharing it
 
-## Before going live
+Near the bottom of `index.html`, fill in `PHONE` and `EMAIL`. Blank ones stay hidden.
 
-Near the bottom of `index.html`, fill in `PHONE`, `EMAIL` and `VIDEOS`. Blank ones stay hidden, and videos show "Demo video coming soon".
+The contact form isn't connected to anything on Cloudflare yet, so messages won't send.
 
 ## Hosting
 
 Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to publish, and `.assetsignore` lists the ones to leave out.
 
-The contact form isn't connected to anything on Cloudflare yet, so messages won't send.
+## Earlier versions
+
+The version with the desk photo, cost calculator, video spaces, project example and questions is in the history at commit `c612547`.
