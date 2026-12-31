@@ -1,12 +1,18 @@
-# Entovaire website
+# CalmerWeek website
 
-A short one-page website in plain HTML, with no build step. Everything is in `index.html`.
+A short website in plain HTML, with no build step.
+
+- `index.html` is the home page.
+- `demo.html` is the Demo page in the menu.
+- `dentist-demo.mp4` is the video on it, and `dentist-demo.jpg` is the still picture shown before it plays.
+
+To change the video, replace `dentist-demo.mp4` and keep the name. If the words in the video change, update the written call in `demo.html` too.
 
 ## Before sharing it
 
 Near the bottom of `index.html`, fill in `PHONE` and `EMAIL`. Blank ones stay hidden.
 
-The contact form isn't connected to anything on Cloudflare yet, so messages won't send.
+The contact form isn't connected to anything on Cloudflare yet, so it's hidden and the page says booking isn't open. Once it's connected, change `FORM_READY` to `true`.
 
 ## Hosting
 
@@ -15,3 +21,9 @@ Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to p
 ## Earlier versions
 
 The version with the desk photo, video spaces, project example and questions is in the history at commit `c612547`.
+
+## Changing the name
+
+Find and replace "CalmerWeek" in `index.html` and `demo.html`. The demo video also shows the name at the end. The orange slash is separate from the name, so it stays the same.
+
+`wrangler.jsonc` still says `entovaire` because that's the name of the existing Cloudflare project. Change it only if the project is renamed there as well.

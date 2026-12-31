@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#11161c">
-<title>Entovaire | AI and automation for busy businesses</title>
+<title>CalmerWeek | AI and automation for busy businesses</title>
+<meta name="claude:search" content="Home page of the website for CalmerWeek, an AI and automation service for businesses in Manchester and London. Shows an animated phone call answered by an AI receptionist, a before and after comparison, a missed-call cost calculator, questions and a booking form. The menu links to a demo page with a recorded test call. Dark navy and orange.">
 <meta name="description" content="We help businesses in Manchester and London cut the admin that eats their day, using AI and automation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20151%20151%22%20width%3D%22151%22%20height%3D%22151%22%3E%3Crect%20width%3D%22151%22%20height%3D%22151%22%20rx%3D%2234%22%20fill%3D%22%2311161c%22/%3E%3Cpath%20fill%3D%22%23f4572c%22%20transform%3D%22translate%2829.50%2034.61%29%20scale%282.5556%29%22%20d%3D%22M18%200H36L18%2032H0Z%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&family=Gochi+Hand&display=swap">
 <style>
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -63,11 +65,14 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 @media(min-width:861px) and (max-height:736px){.stage{zoom:0.82}}
 @media(min-width:861px) and (max-height:702px){.stage{zoom:0.76}}
 @media(min-width:861px) and (max-height:668px){.stage{zoom:0.7}}
+@media(max-width:1080px){nav{gap:20px;font-size:16px}}
+@media(max-width:1000px){nav a:not(:last-child,[href="demo.html"]){display:none}nav{gap:22px}}
 @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){
-.two,.story,.calc{grid-template-columns:minmax(0,1fr)}.two{gap:48px}.hero{padding-block:18px 60px}nav a:not(:last-child){display:none}h1{font-size:clamp(44px,13vw,84px)}.pitch p{font-size:19px}
+.two,.story,.calc{grid-template-columns:minmax(0,1fr)}.two{gap:48px}.hero{padding-block:18px 60px}h1{font-size:clamp(44px,13vw,84px)}.pitch p{font-size:19px}
 .fix,.story,.book,.cost{padding-block:60px}.how{padding-block:0 60px}.sl,.res{padding:28px 24px}
 }
+@media(max-width:480px){nav span{display:none}.logo{gap:8px;font-size:23px}.logo svg{width:26px;flex:none}header{gap:14px}nav{gap:18px!important}}
 @media(max-width:600px){.pitch .btn,#send{width:100%}.choose{width:100%}.pick{width:100%}.pick button{flex:1;padding:8px 4px;font-size:16px}.stage::before{inset:54px -40px 40px}.toast{left:-32px}
 .ba{display:grid;background:none;border-radius:0;overflow:visible;margin-top:28px}.bh{display:none}.ba dl{display:grid;gap:18px}.ba dl>div{grid-template-columns:minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(var(--pale) 30px,var(--night) 30px)}.ba dl>div>dt,.ba dl>div>dd,.ba dl>div:last-child>*{margin:0;padding:18px 20px;border:0}.ba dt{background:var(--pale);font-size:27px}.ba dd b{font-size:20px}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding-block:18px;border-top:1px solid #d9d4cb}.steps li::before{grid-row:span 2;margin:2px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
@@ -76,7 +81,7 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 <body>
 
 <div class="top" id="top">
-<header class="in"><a class="logo" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>Entovaire</a><nav aria-label="Main"><a href="#fix">What we fix</a><a href="#how">How it works</a><a href="#cost">What it costs you</a><a href="#faq">Questions</a><a href="#book">Book a free chat</a></nav></header>
+<header class="in"><a class="logo" href="#top"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="#fix">What we fix</a><a href="#how">How it works</a><a href="demo.html">Demo</a><a href="#cost">What it costs you</a><a href="#faq">Questions</a><a href="#book">Book<span> a free chat</span></a></nav></header>
 <section class="in hero two">
 <div class="pitch">
 <h1>Less admin.<br><em><u>More<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9C28 3 66 2 99 5" fill="none" stroke="#f4572c" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></u> running</em><br>your business.</h1>
@@ -98,7 +103,7 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 <main>
 <section class="in fix" id="fix">
 <h2>What we take off your plate</h2>
-<div class="ba"><div class="bh" aria-hidden="true"><b>How it is now</b><b>With Entovaire</b></div>
+<div class="ba"><div class="bh" aria-hidden="true"><b>How it is now</b><b>With CalmerWeek</b></div>
 <dl>
 <div><dt>“I can’t answer when I’m on a job.”</dt><dd><b>AI picks up for you</b>It answers as your business and books them in. Or it texts them back, if they’d rather type.</dd></div>
 <div><dt>“People don’t turn up.”</dt><dd><b>Reminders go out on their own</b>Customers confirm or move it by text, and your diary updates.</dd></div>
@@ -153,7 +158,7 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 </section>
 
 <section class="book" id="book"><div class="in two">
-<div class="stackd"><h2>What’s eating your time?</h2><p>Tell us in a sentence. We’ll ring you for a free 20-minute chat.</p><p id="direct"></p></div>
+<div class="stackd"><h2>What’s eating your time?</h2><p id="ask">Tell us in a sentence. We’ll ring you for a free 20-minute chat.</p><p id="soon" hidden>Online booking isn’t open yet. Please check back soon.</p><p id="direct"></p></div>
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" id="form">
 <input type="hidden" name="form-name" value="contact">
 <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -166,10 +171,10 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 </form>
 </div></section>
 </main>
-<footer><div class="in"><span>Entovaire. Manchester and London.</span><button type="button" id="priv">Privacy notice</button></div></footer>
+<footer><div class="in"><span>CalmerWeek. Manchester and London.</span><button type="button" id="priv">Privacy notice</button></div></footer>
 <dialog id="pd" aria-labelledby="pt">
 <h3 id="pt">Privacy notice</h3>
-<p>Entovaire runs this website and is responsible for the details you send through it.</p>
+<p>CalmerWeek runs this website and is responsible for the details you send through it.</p>
 <p><b>What we collect:</b> your name, phone number and message.</p>
 <p><b>Why:</b> to reply to you and arrange a chat. Our legal basis is our legitimate interest in answering people who contact us.</p>
 <p><b>Who sees it:</b> us, and the company that hosts this website and its form. We don’t sell your details.</p>
@@ -181,6 +186,8 @@ dialog{max-width:600px;width:calc(100% - 32px);max-height:85vh;padding:28px;bord
 {
 /* ---- Fill these in. Blank ones stay hidden on the page. ---- */
 const PHONE = '', EMAIL = '';
+/* Change to true once the contact form is connected. Until then the page says booking isn’t open yet. */
+const FORM_READY = false;
 /* ------------------------------------------------------------ */
 const $ = id => document.getElementById(id);
 const CALLS = {
@@ -223,14 +230,15 @@ const sums = () => {
 ['r-calls', 'r-win', 'r-val', 'r-adm'].forEach(id => $(id).oninput = sums); sums();
 $('use').onclick = () => {
   if (!$('f-msg').value.trim()) $('f-msg').value = `We miss about ${n('r-calls')} calls a week and spend about ${n('r-adm')} hours a week on admin.`;
-  $('book').scrollIntoView(); $('f-name').focus({ preventScroll: true });
+  $('book').scrollIntoView(); if (FORM_READY) $('f-name').focus({ preventScroll: true });
 };
 
 const link = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; return a; };
 if (PHONE) $('direct').append('Or ring us on ', link('tel:' + PHONE.replace(/\s/g, ''), PHONE), '. ');
 if (EMAIL) $('direct').append('Email ', link('mailto:' + EMAIL, EMAIL), '.');
 $('direct').hidden = !PHONE && !EMAIL;
-$('pc').textContent = EMAIL ? `Email ${EMAIL}.` : 'Use the form on this page.';
+$('pc').textContent = EMAIL ? `Email ${EMAIL}.` : FORM_READY ? 'Use the form on this page.' : '';
+if (!FORM_READY) { $('form').hidden = $('ask').hidden = true; $('soon').hidden = false; if (PHONE || EMAIL) $('soon').textContent = 'Get in touch and we’ll arrange a free 20-minute chat.'; }
 
 $('form').onsubmit = async e => {
   e.preventDefault(); const f = e.target, s = $('said');
