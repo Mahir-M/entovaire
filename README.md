@@ -18,6 +18,8 @@ The contact form isn't connected to anything on Cloudflare yet, so it's hidden a
 
 Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to publish, and `.assetsignore` lists the ones to leave out.
 
+`worker.js` only handles the video, so it plays on iPhones and people can skip through it.
+
 ## Earlier versions
 
 The version with the desk photo, video spaces, project example and questions is in the history at commit `c612547`.
