@@ -4,6 +4,7 @@ A short website in plain HTML, with no build step.
 
 - `index.html` is the home page.
 - `demo.html` is the Demo page in the menu.
+- `site.css` holds the colours and the parts both pages share. Change a colour there and both pages follow.
 - `dentist-demo.mp4` is the video on it, and `dentist-demo.jpg` is the still picture shown before it plays.
 
 To change the video, replace `dentist-demo.mp4` and keep the name. If the words in the video change, update the written call in `demo.html` too.
@@ -22,10 +23,12 @@ Hosted on Cloudflare Workers. `wrangler.jsonc` tells Cloudflare which files to p
 
 ## Earlier versions
 
+The black and orange version, live until 31 December 2026, is in the history at commit `fa6f786`.
+
 The version with the desk photo, video spaces, project example and questions is in the history at commit `c612547`.
 
 ## Changing the name
 
-Find and replace "CalmerWeek" in `index.html` and `demo.html`. The demo video also shows the name at the end. The orange slash is separate from the name, so it stays the same.
+Find and replace "CalmerWeek" in `index.html` and `demo.html`. The demo video also shows the name at the end. The peach slash is separate from the name, so it stays the same.
 
 `wrangler.jsonc` still says `entovaire` because that's the name of the existing Cloudflare project. Change it only if the project is renamed there as well.

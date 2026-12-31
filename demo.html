@@ -3,47 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11161c">
+<meta name="theme-color" content="#cfe7e9">
 <title>Demo: hear an AI receptionist take a booking | CalmerWeek</title>
-<meta name="claude:search" content="Demo page of the CalmerWeek website. Plays a one-minute video of a test call where an AI receptionist books a check-up at a made-up dental practice, then lists what happens on the call, what else was tested, and the call in writing. Dark navy and orange.">
+<meta name="claude:search" content="Demo page of the CalmerWeek website. Plays a one-minute video of a test call where an AI receptionist books a check-up at a made-up dental practice, then lists what happens on the call, what else was tested, and the call in writing. Soft blue, deep teal and peach.">
 <meta name="description" content="Listen to an AI receptionist answer a test call, offer times and book a check-up for a made-up dental practice.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20151%20151%22%20width%3D%22151%22%20height%3D%22151%22%3E%3Crect%20width%3D%22151%22%20height%3D%22151%22%20rx%3D%2234%22%20fill%3D%22%2311161c%22/%3E%3Cpath%20fill%3D%22%23f4572c%22%20transform%3D%22translate%2829.50%2034.61%29%20scale%282.5556%29%22%20d%3D%22M18%200H36L18%2032H0Z%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20151%20151%22%20width%3D%22151%22%20height%3D%22151%22%3E%3Crect%20width%3D%22151%22%20height%3D%22151%22%20rx%3D%2234%22%20fill%3D%22%230f4552%22/%3E%3Cpath%20fill%3D%22%23ffa37a%22%20transform%3D%22translate%2829.50%2034.61%29%20scale%282.5556%29%22%20d%3D%22M18%200H36L18%2032H0Z%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light;--ink:#14181d;--soft:#525b65;--ac:#f4572c;--night:#11161c;--pale:#f5f3ef}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(44px,5.4vw,70px);line-height:.98}h2{font-size:clamp(32px,3.6vw,44px)}h3{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:6px}
-a{color:inherit}p{color:var(--soft);text-wrap:pretty}
-.in{max-width:1120px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 30px;border-radius:99px;background:var(--ac);color:var(--ink);font-weight:800;line-height:1.2;text-decoration:none}.btn:hover{background:#ff7048}
-:is(a,video,summary):focus-visible{outline:3px solid #2f7dff;outline-offset:3px}
-.top{background:var(--night);color:#fff;overflow:clip}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
-.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.02em;text-decoration:none}.logo svg{width:30px}
-nav{display:flex;align-items:center;gap:32px;font-size:17px;font-weight:600}nav a{padding:11px 0;text-decoration:none}nav .go{padding:11px 22px;border-radius:99px;background:var(--ac);color:var(--ink);font-weight:800;line-height:1.3}nav .go:hover{background:#ff7048}nav a:not(.go):is(:hover,[aria-current]){text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:3px;text-underline-offset:6px}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-block:26px 72px}
-.pitch{display:grid;gap:24px;justify-items:start}.pitch p{font-size:20px;max-width:24em;color:#d3d9df}
-.film{position:relative;isolation:isolate;width:min(100%,400px);justify-self:center}.film::before{content:"";position:absolute;z-index:-1;inset:48px -56px;border-radius:26px;background:var(--ac);transform:skewX(-14deg)}
-video{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:20px;background:#f3efe8;box-shadow:0 34px 60px #0009}
-section{padding-block:80px}.steps,.tests,.call{margin:36px 0 0;padding:0;list-style:none}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}.steps li{counter-increment:s;padding-top:20px;border-top:3px solid var(--ink)}.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:38px;margin-bottom:16px;border-radius:7px;background:var(--ac);font-size:20px;font-weight:900;transform:skewX(-14deg)}.steps p,.tests p{font-size:17px;line-height:1.5}
-.pale{background:var(--pale)}.tests{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.tests li{padding:22px 0;border-top:1px solid #d9d4cb}.note{margin-top:12px}
-.script{padding-block:0 0;margin-top:44px}summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:64px;padding:16px 0;border-block:1px solid #d9d4cb;font-weight:800;font-size:19px;line-height:1.3;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;line-height:1;color:#d13f16}[open] summary::after{content:"–"}
-.call{display:grid;gap:14px;max-width:660px;margin:28px auto 0;font-size:17px;line-height:1.45}.call li{max-width:82%;padding:12px 17px;border-radius:18px;background:#e9e5de;justify-self:start}.call li.ai{background:var(--ac);justify-self:end}.call b{display:block;font-size:14px}.call li.cut{max-width:none;justify-self:center;background:none;color:var(--soft);text-align:center;font-size:16px}
-.end{background:var(--night);color:#fff}.end .in{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:center}.end p{margin-top:16px;max-width:34em;color:#d3d9df}
-footer{background:var(--night);border-top:1px solid #2a333d;color:#b4bdc6;font-size:16px}footer .in{padding-block:26px}
-@media(min-width:861px){header{padding-block:12px}}
-@media(max-width:600px){nav a:first-child{display:none}nav{gap:20px}}
+h1{font-size:clamp(42px,5.2vw,72px);line-height:1}section{padding-block:80px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-block:26px 72px}.pitch{display:grid;gap:24px;justify-items:start}.pitch p{font-size:20px;max-width:24em}
+.film{position:relative;isolation:isolate;width:min(100%,400px);justify-self:center}.film::before{content:"";position:absolute;z-index:-1;inset:48px -56px;border-radius:26px;background:var(--peach);transform:skewX(-14deg)}
+video{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:20px;background:var(--pale);box-shadow:0 26px 50px #0d364047}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:36px}.steps li{padding-top:20px;border-top:3px solid var(--ink)}.steps li:last-child{border-color:var(--peach)}.steps h3,.tests h3{margin-bottom:6px;font-size:22px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:36px}.tests li{padding:22px 0;border-top:1.5px solid var(--line)}.note{margin-top:12px}
+.script{margin-top:44px}summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:16px 0;border-block:1.5px solid var(--line);font-size:20px;font-weight:800;line-height:1.35;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;line-height:1;color:var(--rust)}[open] summary::after{content:"–"}
+.call{max-width:660px;margin:28px auto 0}.bubbles .cut{align-self:center;max-width:none;background:none;color:var(--soft);text-align:center;font-size:16px}
+.end .in{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:center}.end p{margin-top:16px;max-width:34em}
+@media(min-width:861px){header{padding-block:14px}}
 @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.hero,.end .in{grid-template-columns:minmax(0,1fr)}.hero{padding-block:18px 60px}.film::before{inset:48px -40px}section{padding-block:60px}.end .btn{justify-self:start}}
-@media(max-width:600px){.btn{width:100%}.tests{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding-block:18px;border-top:1px solid #d9d4cb}.steps li::before{grid-row:span 2;margin:2px 0 0}}
-@media(max-width:480px){nav span{display:none}.logo{gap:8px;font-size:23px}.logo svg{width:26px;flex:none}header{gap:14px}nav{gap:16px!important}nav .go{padding-inline:18px}}
-@media(max-width:350px){.logo{font-size:19px!important}nav .go{padding-inline:14px}}
+@media(max-width:600px){.end .btn,.pitch .btn{width:100%}.tests,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:24px}}
 </style>
 </head>
 <body>
-<div class="top">
-<header class="in"><a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="index.html#how">How it works</a><a href="demo.html" aria-current="page">Demo</a><a class="go" href="index.html#book">Book<span> a free chat</span></a></nav></header>
+<div class="sky">
+<header class="in"><a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="var(--peach)"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="index.html#services">What we do</a><a href="demo.html" aria-current="page">Demo</a><a class="go" href="index.html#book">Book<span> a chat</span></a></nav></header>
 <div class="in hero">
 <div class="pitch">
 <h1>Hear it take a booking.</h1>
@@ -79,28 +64,28 @@ footer{background:var(--night);border-top:1px solid #2a333d;color:#b4bdc6;font-s
 <li><h3>An emergency</h3><p>A caller with a swollen face and trouble breathing was told to use 999 or A&amp;E.</p></li>
 </ul>
 <details class="script"><summary>Read the call from the video</summary>
-<ol class="call">
-<li class=ai><b>AI receptionist</b>Hi, you’re through to Demo Dental. I’m the AI receptionist, and this call is recorded. How can I help?</li>
-<li><b>Patient</b>Hi. I’d like to book an appointment next Tuesday afternoon.</li>
-<li class=ai><b>AI receptionist</b>Are you a new or existing patient?</li>
-<li><b>Patient</b>I’m an existing patient.</li>
-<li class=ai><b>AI receptionist</b>Right, we’ve got twelve or twelve thirty. Do either of those work?</li>
-<li><b>Patient</b>Yeah, half twelve works for me.</li>
-<li class=ai><b>AI receptionist</b>Great. Can I have your full name, please?</li>
-<li><b>Patient</b>Yep, it’s Sam Taylor.</li>
+<ol class="call bubbles">
+<li class="ai"><b>AI receptionist</b>Hi, you’re through to Demo Dental. I’m the AI receptionist, and this call is recorded. How can I help?</li>
+<li class="me"><b>Patient</b>Hi. I’d like to book an appointment next Tuesday afternoon.</li>
+<li class="ai"><b>AI receptionist</b>Are you a new or existing patient?</li>
+<li class="me"><b>Patient</b>I’m an existing patient.</li>
+<li class="ai"><b>AI receptionist</b>Right, we’ve got twelve or twelve thirty. Do either of those work?</li>
+<li class="me"><b>Patient</b>Yeah, half twelve works for me.</li>
+<li class="ai"><b>AI receptionist</b>Great. Can I have your full name, please?</li>
+<li class="me"><b>Patient</b>Yep, it’s Sam Taylor.</li>
 <li class="cut">Part of the call is skipped here. The AI also asks for a phone number and email, and reads both back.</li>
-<li class=ai><b>AI receptionist</b>So, that’s Tuesday the fifth at half past twelve for Sam Taylor. Shall I book that?</li>
-<li class=ai><b>AI receptionist</b>Right. You’re booked in for Tuesday at half past twelve. You’ll get an email to confirm. Is there anything else?</li>
-<li><b>Patient</b>No, that’s everything. Thank you.</li>
-<li class=ai><b>AI receptionist</b>Thanks, Sam. See you then. Bye for now.</li>
+<li class="ai"><b>AI receptionist</b>So, that’s Tuesday the fifth at half past twelve for Sam Taylor. Shall I book that?</li>
+<li class="ai"><b>AI receptionist</b>Right. You’re booked in for Tuesday at half past twelve. You’ll get an email to confirm. Is there anything else?</li>
+<li class="me"><b>Patient</b>No, that’s everything. Thank you.</li>
+<li class="ai"><b>AI receptionist</b>Thanks, Sam. See you then. Bye for now.</li>
 </ol></details>
 </div></section>
 
-<section class="end"><div class="in">
+<section class="end dark"><div class="in">
 <div><h2>What would help you?</h2><p>We work with businesses of all sizes. Tell us what eats your time, and we’ll talk through what could be taken off your plate.</p></div>
 <a class="btn" href="index.html#book">Book a free 20-minute chat</a>
 </div></section>
 </main>
-<footer><div class="in">CalmerWeek. Manchester and London.</div></footer>
+<footer class="dark"><div class="in">CalmerWeek. Manchester and London.</div></footer>
 </body>
 </html>
