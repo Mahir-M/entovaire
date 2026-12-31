@@ -20,7 +20,7 @@ a{color:inherit}p{color:var(--soft);text-wrap:pretty}
 :is(a,video,summary):focus-visible{outline:3px solid #2f7dff;outline-offset:3px}
 .top{background:var(--night);color:#fff;overflow:clip}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}
 .logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.02em;text-decoration:none}.logo svg{width:30px}
-nav{display:flex;align-items:center;gap:32px;font-size:17px;font-weight:600}nav a{padding:11px 0;text-decoration:none}nav a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:3px;text-underline-offset:6px}
+nav{display:flex;align-items:center;gap:32px;font-size:17px;font-weight:600}nav a{padding:11px 0;text-decoration:none}nav .go{padding:11px 22px;border-radius:99px;background:var(--ac);color:var(--ink);font-weight:800;line-height:1.3}nav .go:hover{background:#ff7048}nav a:not(.go):is(:hover,[aria-current]){text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:3px;text-underline-offset:6px}
 .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-block:26px 72px}
 .pitch{display:grid;gap:24px;justify-items:start}.pitch p{font-size:20px;max-width:24em;color:#d3d9df}
 .film{position:relative;isolation:isolate;width:min(100%,400px);justify-self:center}.film::before{content:"";position:absolute;z-index:-1;inset:48px -56px;border-radius:26px;background:var(--ac);transform:skewX(-14deg)}
@@ -33,17 +33,17 @@ section{padding-block:80px}.steps,.tests,.call{margin:36px 0 0;padding:0;list-st
 .end{background:var(--night);color:#fff}.end .in{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:center}.end p{margin-top:16px;max-width:34em;color:#d3d9df}
 footer{background:var(--night);border-top:1px solid #2a333d;color:#b4bdc6;font-size:16px}footer .in{padding-block:26px}
 @media(min-width:861px){header{padding-block:12px}}
-@media(max-width:1080px){nav{gap:20px;font-size:16px}}
-@media(max-width:1000px){nav a:not(:last-child,[aria-current]){display:none}nav{gap:22px}}
+@media(max-width:600px){nav a:first-child{display:none}nav{gap:20px}}
 @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.hero,.end .in{grid-template-columns:minmax(0,1fr)}.hero{padding-block:18px 60px}.film::before{inset:48px -40px}section{padding-block:60px}.end .btn{justify-self:start}}
 @media(max-width:600px){.btn{width:100%}.tests{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 18px;padding-block:18px;border-top:1px solid #d9d4cb}.steps li::before{grid-row:span 2;margin:2px 0 0}}
-@media(max-width:480px){nav span{display:none}.logo{gap:8px;font-size:23px}.logo svg{width:26px;flex:none}header{gap:14px}nav{gap:18px!important}}
+@media(max-width:480px){nav span{display:none}.logo{gap:8px;font-size:23px}.logo svg{width:26px;flex:none}header{gap:14px}nav{gap:16px!important}nav .go{padding-inline:18px}}
+@media(max-width:350px){.logo{font-size:19px!important}nav .go{padding-inline:14px}}
 </style>
 </head>
 <body>
 <div class="top">
-<header class="in"><a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="index.html#fix">What we fix</a><a href="index.html#how">How it works</a><a href="demo.html" aria-current="page">Demo</a><a href="index.html#cost">What it costs you</a><a href="index.html#faq">Questions</a><a href="index.html#book">Book<span> a free chat</span></a></nav></header>
+<header class="in"><a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="#f4572c"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="index.html#how">How it works</a><a href="demo.html" aria-current="page">Demo</a><a class="go" href="index.html#book">Book<span> a free chat</span></a></nav></header>
 <div class="in hero">
 <div class="pitch">
 <h1>Hear it take a booking.</h1>
