@@ -24,6 +24,16 @@ h1{font-size:clamp(42px,5.2vw,72px);line-height:1;letter-spacing:-.035em}h1 span
 .chat{max-width:400px}.cap{padding:16px 20px;background:var(--teal);color:#fff;font-size:14px}.cap b{font-size:18px}.chat .bubbles{padding:20px}.type{margin:0 20px 20px;padding:12px 16px;border:1.5px solid #c3d9db;border-radius:99px;color:var(--soft)}
 .phone{width:262px;height:484px;padding:8px;border-radius:44px;background:#0b0f13;box-shadow:0 0 0 2px #59636e,0 26px 50px #0d364047}.phone>div{height:100%;overflow:hidden;border-radius:36px;background:#fff}.phone .cap{padding:24px 14px 14px;text-align:center}.phone .bubbles{gap:9px;padding:14px 12px;font-size:15px;line-height:1.35}.phone .bubbles>*{max-width:86%;padding:9px 13px}
 .auto{max-width:440px;padding:24px 26px}.auto>b{margin-bottom:14px;font-size:20px}.auto li{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:9px 0;line-height:1.35;color:var(--soft)}.auto li b{color:var(--ink)}
+/* the animations: .wait = not here yet, .typing = three dots, .press = being clicked */
+.show>p button{min-height:44px;margin-left:6px;padding:0;border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.site :is(.menu,.front strong,.front div span,.list span,g){transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.2)}.site .wait{opacity:0;transform:translateY(14px)}.site .lamp.wait{transform:translateY(-70px)}.site .chair.wait{transform:translateX(-90px)}.site .mirror{transform-origin:186px 112px}.site .mirror.wait{transform:scale(.5)}.site .light.wait{transform:none}.front div .press{transform:scale(.9);background:#176274}
+.hand{position:absolute;left:70%;top:88%;width:26px;transition:left .9s ease-in-out,top .9s ease-in-out,opacity .3s}.hand.wait{opacity:0}.card{position:relative}
+.stage .bubbles>*{position:relative;clip-path:inset(0 0 0 0 round 18px);transition:clip-path .22s ease-out}.stage .bubbles .wait{visibility:hidden}
+.stage .bubbles .typing{color:transparent;clip-path:inset(0 calc(100% - 64px) calc(100% - 38px) 0 round 18px)}.stage .bubbles .me.typing{clip-path:inset(0 0 calc(100% - 38px) calc(100% - 64px) round 18px)}
+.typing::after{content:"";position:absolute;left:15px;top:15px;width:34px;height:8px;background:radial-gradient(circle,var(--ink) 3.5px,#0000 4px) 0 0/12px 8px;animation:dots .8s infinite alternate}.me.typing::after{left:auto;right:15px}@keyframes dots{from{opacity:.25}}
+.phone>div{position:relative}.ring{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--teal);color:var(--teal-soft);font-size:16px;transition:opacity .35s}.ring b{color:#fff;font-size:25px;line-height:1.2}.ring svg{width:104px;margin-bottom:20px;padding:30px;border-radius:50%;background:var(--peach);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;animation:buzz 1s infinite}.ring.off{opacity:0}.ring.off svg{animation:none}@keyframes buzz{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-9deg)}20%,40%{transform:rotate(9deg)}}
+.auto li{transition:opacity .35s}.auto circle{transition:fill .35s}.auto li path{stroke-dasharray:24;transition:stroke-dashoffset .35s}.auto .wait{opacity:.45}.auto .wait circle{fill:var(--mist)}.auto .wait path{stroke-dashoffset:24}
+.toast{position:absolute;top:0;right:1%;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:16px;background:#fff;box-shadow:0 14px 34px #0d364052;font-size:15px;line-height:1.3;transition:opacity .35s,transform .35s}.toast b{display:block;font-size:17px}.toast svg{flex:none;width:38px}.toast.off{opacity:0;transform:translateY(-18px)}
 /* services */
 .what{padding-block:88px}.svc{display:flex;flex-wrap:wrap;gap:20px;margin-top:36px}.svc article{flex:2 1 400px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:36px;border-radius:26px}.svc .wide{flex:3 1 560px;flex-flow:row wrap;align-items:center;gap:28px}.wide>*{flex:1 1 240px;height:auto}.svc h3{margin-bottom:10px;font-size:30px}.svc article p{color:inherit}.svc .dark p{color:var(--teal-soft)}.svc .pale p{color:var(--soft)}
 .svc .bubbles{gap:8px;font-size:16px;line-height:1.35}.svc .bubbles>*{padding:9px 15px;background:#fff}.svc .bubbles .ai{background:var(--teal);color:#fff}.done{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:#fff;font-size:16px;line-height:1.35}.done svg{flex:none}.done b{display:block}.svc text{font:700 15px Figtree,system-ui,sans-serif}
@@ -42,6 +52,7 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 @media(min-width:1000px) and (max-height:670px){.stage{zoom:.78}}
 @media(max-width:860px){.what,.demo{padding-block:60px}.week,.faq,.book{padding-block:60px}.how{padding-block:0 60px}.svc article{padding:28px 24px}}
 @media(max-width:600px){.pitch .btn,#send{width:100%}.menu{padding-inline:18px;gap:12px}.front>div{padding-left:18px}.list{padding-inline:18px}.demo ol{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -57,25 +68,27 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 <div class="show">
 <div class="stage">
 
-<div class="card site" data-show="Website" role="img" aria-label="Example salon website with a heading, a booking button and a drawing of a salon chair and mirror">
+<div class="card site" data-show="Website" data-done="New booking|Saturday, 11am" role="img" aria-label="Animation: a salon’s website comes together, then a customer clicks Book now.">
 <div class="bar"><i></i><i></i><i></i><span>examplesalon.co.uk</span></div>
 <div class="menu"><b>Example Salon</b><span>Prices</span><span>Team</span><span>Find us</span></div>
-<div class="front"><div><strong>Good hair, booked in a minute.</strong><span>Book now</span></div><svg viewBox="0 0 280 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="280" height="270" fill="#a9d3d8"/><rect y="222" width="280" height="48" fill="#7db4bc"/><rect x="150" width="9" height="34" fill="var(--teal)"/><path d="M126 34h57l18 26h-93z" fill="var(--teal)"/><path d="M108 60h93l26 162H82z" fill="#ffffff" opacity=".28"/><circle cx="186" cy="112" r="56" fill="var(--teal)"/><circle cx="186" cy="112" r="48" fill="#eaf6f7"/><path d="M150 134L204 68a48 48 0 0 1 17 12L166 156a48 48 0 0 1-16-22z" fill="#ffffff" opacity=".55"/><rect x="136" y="180" width="128" height="8" rx="2" fill="var(--teal)"/><rect x="222" y="154" width="13" height="26" rx="3" fill="var(--peach)"/><rect x="226" y="147" width="5" height="8" fill="var(--teal)"/><rect x="240" y="162" width="15" height="18" rx="3" fill="#ffffff"/><path d="M66 128q0-14 14-14h26q12 0 12 14v56H66z" fill="var(--peach)"/><path d="M66 128q0-14 14-14h8q-10 2-10 14v56H66z" fill="#000000" opacity=".13"/><rect x="58" y="178" width="78" height="20" rx="8" fill="var(--peach)"/><rect x="58" y="189" width="78" height="9" rx="4" fill="#000000" opacity=".16"/><path d="M118 156h24v8h-16v16h-8z" fill="var(--teal)"/><rect x="92" y="198" width="10" height="38" fill="var(--teal)"/><ellipse cx="97" cy="240" rx="34" ry="7" fill="var(--teal)"/></svg></div>
+<div class="front"><div><strong>Good hair, booked in a minute.</strong><span>Book now</span></div><svg viewBox="0 0 280 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="280" height="270" fill="#a9d3d8"/><rect y="222" width="280" height="48" fill="#7db4bc"/><g class="lamp"><rect x="150" width="9" height="34" fill="var(--teal)"/><path d="M126 34h57l18 26h-93z" fill="var(--teal)"/></g><g class="light"><path d="M108 60h93l26 162H82z" fill="#ffffff" opacity=".28"/></g><g class="mirror"><circle cx="186" cy="112" r="56" fill="var(--teal)"/><circle cx="186" cy="112" r="48" fill="#eaf6f7"/><path d="M150 134L204 68a48 48 0 0 1 17 12L166 156a48 48 0 0 1-16-22z" fill="#ffffff" opacity=".55"/></g><g class="shelf"><rect x="136" y="180" width="128" height="8" rx="2" fill="var(--teal)"/><rect x="222" y="154" width="13" height="26" rx="3" fill="var(--peach)"/><rect x="226" y="147" width="5" height="8" fill="var(--teal)"/><rect x="240" y="162" width="15" height="18" rx="3" fill="#ffffff"/></g><g class="chair"><path d="M66 128q0-14 14-14h26q12 0 12 14v56H66z" fill="var(--peach)"/><path d="M66 128q0-14 14-14h8q-10 2-10 14v56H66z" fill="#000000" opacity=".13"/><rect x="58" y="178" width="78" height="20" rx="8" fill="var(--peach)"/><rect x="58" y="189" width="78" height="9" rx="4" fill="#000000" opacity=".16"/><path d="M118 156h24v8h-16v16h-8z" fill="var(--teal)"/><rect x="92" y="198" width="10" height="38" fill="var(--teal)"/><ellipse cx="97" cy="240" rx="34" ry="7" fill="var(--teal)"/></g></svg></div>
 <div class="list"><span><b>Cut and finish</b>45 minutes</span><span><b>Colour</b>2 hours</span><span><b>Beard trim</b>20 minutes</span></div>
+<svg class="hand" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2v20l5-4.5 3.5 8 4-1.7L12 16h7z" fill="#0d3640" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
 </div>
 
-<div class="card chat" data-show="Chatbot" hidden>
+<div class="card chat" data-show="Chatbot" data-done="MOT booked|Saturday, 11:30am" role="img" aria-label="Animation: a customer asks a garage’s website chatbot about MOTs and books one." hidden>
 <div class="cap"><b>Example Garage</b>AI assistant on the website</div>
 <div class="bubbles"><span class="me">Do you do MOTs on Saturdays?</span><span class="ai">We do, 8am to 1pm. I have 9:15 or 11:30 free this Saturday.</span><span class="me">11:30 please</span><span class="ai">Booked. What’s your number plate, so the team is ready for you?</span></div>
 <div class="type">Type a message</div>
 </div>
 
-<div class="phone" data-show="Phone calls" hidden><div>
+<div class="phone" data-show="Phone calls" data-done="New job booked|Tuesday, 10am" role="img" aria-label="Animation: a customer rings a plumber, the AI receptionist answers, and the job gets booked." hidden><div>
 <div class="cap"><b>Example Plumbing</b><br>AI receptionist on the line</div>
 <div class="bubbles"><span class="ai">Hi, I’m Example Plumbing’s AI assistant. How can I help?</span><span class="me">My tap won’t stop dripping.</span><span class="ai">I can offer Tuesday at 10am or Wednesday at 2pm.</span><span class="me">Tuesday’s good.</span><span class="ai">You’re booked. I’ll text to confirm.</span></div>
+<div class="ring off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><b>Incoming call</b>You’re under a sink</div>
 </div></div>
 
-<div class="card auto" data-show="Automation" hidden>
+<div class="card auto" data-show="Automation" data-done="All sorted|Nobody typed a thing" role="img" aria-label="Animation: a new enquiry is saved, answered, added to the diary, reminded and asked for a review, one after another." hidden>
 <b>When a new enquiry comes in</b>
 <ol>
 <li><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--peach)"/><path d="M10 17.5l5 5L24.5 12" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Saved to your customer list</b>Straight away</span></li>
@@ -86,9 +99,10 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 </ol>
 </div>
 
+<div class="toast off" id="toast" aria-hidden="true"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="var(--peach)"/><path d="M10 17.5l5 5L24.5 12" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b id="t1"></b><span id="t2"></span></span></div>
 </div>
 <div class="pick" id="pick" role="group" aria-label="See an example of"></div>
-<p>Made-up businesses, to show the idea.</p>
+<p>Made-up businesses, to show the idea. <button type="button" id="pause">Pause</button></p>
 </div>
 </section>
 </div>
@@ -192,17 +206,72 @@ const FORM_READY = false;
 /* ------------------------------------------------------------ */
 const $ = id => document.getElementById(id);
 
-/* The buttons under the picture: one for each example, named after its data-show. */
-const shows = [...document.querySelectorAll('[data-show]')];
-shows.forEach((show, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = show.dataset.show;
-  b.setAttribute('aria-pressed', i === 0);
-  b.onclick = () => {
-    shows.forEach(s => { s.hidden = s !== show; });
-    $('pick').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  };
-  $('pick').append(b);
+/* The four examples. Each plays when it's shown, then the next one starts.
+   Clicking a button plays that one and stops there. Pause shows the finished picture. */
+const shows = [...document.querySelectorAll('[data-show]')], calm = matchMedia('(prefers-reduced-motion: reduce)');
+let timers = [], now = 0, loop = true, playing = false;
+const at = (ms, f) => timers.push(setTimeout(f, ms));
+const all = (el, q) => [...el.querySelectorAll(q)];
+const label = () => { $('pause').textContent = playing ? 'Pause' : 'Play'; };
+const PARTS = '.menu,.lamp,.light,.mirror,.shelf,.chair,.front strong,.front div span,.list span,.bubbles>*,.auto li,.hand';
+
+/* Put example n on screen, finished. */
+const still = n => {
+  timers.forEach(clearTimeout); timers = []; now = n; playing = false; label();
+  shows.forEach((s, i) => { s.hidden = i !== n; });
+  all($('pick'), 'button').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  all(shows[n], PARTS).forEach(e => e.classList.remove('wait', 'typing', 'press'));
+  all(shows[n], '.ring').forEach(e => e.classList.add('off'));
+  all(shows[n], '.hand').forEach(e => { e.classList.add('wait'); e.style.left = e.style.top = ''; });
+  [$('t1').textContent, $('t2').textContent] = shows[n].dataset.done.split('|');
+  $('toast').classList.remove('off');
+};
+
+/* Each returns how long it takes, in milliseconds. */
+const PLAY = {
+  Website(el) {
+    const show = (ms, q) => at(ms, () => all(el, q).forEach(e => e.classList.remove('wait')));
+    show(400, '.menu'); show(900, '.front strong'); show(1400, '.lamp'); show(1900, '.light'); show(2100, '.mirror'); show(2500, '.shelf'); show(2800, '.chair'); show(3300, '.front div span');
+    all(el, '.list span').forEach((e, i) => at(3700 + i * 200, () => e.classList.remove('wait')));
+    const hand = el.querySelector('.hand'), btn = el.querySelector('.front div span');
+    show(4600, '.hand');
+    at(4900, () => { const c = el.getBoundingClientRect(), b = btn.getBoundingClientRect(); hand.style.left = (b.left + b.width * .6 - c.left) / c.width * 100 + '%'; hand.style.top = (b.top + b.height * .5 - c.top) / c.height * 100 + '%'; });
+    at(5950, () => btn.classList.add('press')); at(6200, () => btn.classList.remove('press'));
+    return 6500;
+  },
+  Chatbot: el => talk(el, 500),
+  'Phone calls'(el) {
+    const ring = el.querySelector('.ring'); ring.classList.remove('off'); at(2200, () => ring.classList.add('off'));
+    return talk(el, 2700);
+  },
+  Automation(el) {
+    const rows = all(el, 'li'); rows.forEach((e, i) => at(900 + i * 1000, () => e.classList.remove('wait')));
+    return 900 + rows.length * 1000;
+  }
+};
+const talk = (el, t) => {
+  all(el, '.bubbles>*').forEach(e => {
+    at(t, () => e.classList.replace('wait', 'typing')); t += 750;
+    at(t, () => e.classList.remove('typing')); t += 650 + e.textContent.length * 16;
+  });
+  return t;
+};
+const play = n => {
+  still(n); if (calm.matches) return;
+  playing = true; label(); $('toast').classList.add('off');
+  all(shows[n], PARTS).forEach(e => e.classList.add('wait'));
+  const end = PLAY[shows[n].dataset.show](shows[n]);
+  at(end, () => $('toast').classList.remove('off'));
+  at(end + 3600, () => { if (loop) play((n + 1) % shows.length); else { playing = false; label(); } });
+};
+shows.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = s.dataset.show;
+  b.onclick = () => { loop = false; play(i); }; $('pick').append(b);
 });
+$('pause').onclick = () => { if (playing) still(now); else { loop = true; play(now); } };
+calm.onchange = () => { if (calm.matches) still(now); };
+if (calm.matches) $('pause').hidden = true;
+play(0);
 
 const link = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; return a; };
 if (PHONE) $('direct').append('Or ring us on ', link('tel:' + PHONE.replace(/\s/g, ''), PHONE), '. ');
