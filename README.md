@@ -13,6 +13,8 @@ To change the video, replace `dentist-demo.mp4` and keep the name. If the words 
 
 Near the bottom of `index.html`, fill in `PHONE` and `EMAIL`. Blank ones stay hidden.
 
+To switch on online booking, put the public booking page's link in `BOOKING_LINK`, just below them. While it's blank, the page says booking isn't open. The site promises a 20-minute chat, so the booking should be 20 minutes too.
+
 The contact form isn't connected to anything on Cloudflare yet, so it's hidden and the page says booking isn't open. Once it's connected, change `FORM_READY` to `true`.
 
 ## Hosting

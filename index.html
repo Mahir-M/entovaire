@@ -47,7 +47,8 @@ h1{font-size:clamp(42px,5.2vw,72px);line-height:1;letter-spacing:-.035em}h1 span
 .demo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 64px;padding-block:88px}.demo>div{flex:1 1 360px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}.demo .lead{margin:0}.demo ol{flex:1.3 1 440px;padding:28px;border-radius:26px}
 .how{padding-block:0 88px}.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;margin-top:36px}.how li{padding-top:20px;border-top:3px solid var(--ink)}.how li:last-child{border-color:var(--peach)}.how h3{margin-bottom:6px;font-size:22px}
 .faq{display:flex;flex-wrap:wrap;gap:28px 64px;padding-block:80px}.faq h2{flex:1 1 300px}.faq>div{flex:2 1 480px;border-top:1.5px solid var(--line)}details{border-bottom:1.5px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:18px 0;font-size:20px;font-weight:800;line-height:1.35;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:28px;line-height:1;color:var(--rust)}[open] summary::after{content:"–"}details p{padding:0 36px 22px 0}
-.book{display:flex;flex-wrap:wrap;gap:36px 64px;padding-block:80px}.book>div{flex:1 1 340px}.book h2{font-size:clamp(38px,4.6vw,62px)}.book .lead{max-width:24em}.book #soon{flex:1.2 1 420px;align-self:center;padding:30px 32px;border:2px solid var(--teal-line);border-radius:22px;color:#fff;font-size:22px;font-weight:700;line-height:1.4}
+.book{display:flex;flex-wrap:wrap;gap:36px 64px;padding-block:80px}.book>div{flex:1 1 340px}.book h2{font-size:clamp(38px,4.6vw,62px)}.book .lead{max-width:24em}.book .slot{flex:1.2 1 420px;align-self:center;padding:32px;border-radius:22px;background:#fff;color:var(--ink)}.slot h3{font-size:28px}.slot p{margin:10px 0 22px;color:var(--soft)}
+.book #soon{flex:1.2 1 420px;align-self:center;padding:30px 32px;border:2px solid var(--teal-line);border-radius:22px;color:#fff;font-size:22px;font-weight:700;line-height:1.4}
 form{flex:1.2 1 420px;display:grid;gap:18px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}form label{display:grid;gap:7px;font-weight:700}form :is(input,select,textarea){width:100%;min-height:54px;padding:12px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:500}form p{font-size:16px}#said{color:#fff;font-weight:700}#said:empty{display:none}.hp{position:absolute;left:-9999px}
 dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;border:0;border-radius:18px;background:#fff;color:var(--ink)}dialog::backdrop{background:#0d364099}dialog p{margin:12px 0}
 /* on a computer, keep the example and its buttons inside the first screen */
@@ -193,6 +194,7 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 
 <section class="dark" id="book"><div class="in book">
 <div><h2>What would make your week calmer?</h2><p class="lead" id="ask">Tell us in a sentence. We’ll ring you for a free 20-minute chat.</p><p class="lead" id="direct"></p></div>
+<div class="slot" id="slot" hidden><h3>Pick a time that suits you</h3><p>Our booking page shows the times we’re free. It opens in a new tab.</p><a class="btn" id="times" target="_blank" rel="noopener">See free times</a></div>
 <p id="soon" hidden>Online booking isn’t open yet. Please check back soon.</p>
 <form name="contact" method="POST" id="form">
 <input type="hidden" name="form-name" value="contact">
@@ -212,6 +214,7 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 <h3 id="pt">Privacy notice</h3>
 <p>CalmerWeek runs this website and is responsible for the details you send through it.</p>
 <p><b>What we collect:</b> your name, phone number, what you’re interested in and your message.</p>
+<p id="pb" hidden><b>If you book online:</b> our booking provider also collects the details you type on its page, so it can set up the call.</p>
 <p><b>Why:</b> to reply to you and arrange a chat. Our legal basis is our legitimate interest in answering people who contact us.</p>
 <p><b>Who sees it:</b> us, and the company that hosts this website and its form. We don’t sell your details.</p>
 <p><b>How long we keep it:</b> up to 12 months after we last speak, unless you become a client.</p>
@@ -222,6 +225,8 @@ dialog{width:calc(100% - 32px);max-width:600px;max-height:85vh;padding:28px;bord
 {
 /* ---- Fill these in. Blank ones stay hidden on the page. ---- */
 const PHONE = '', EMAIL = '';
+/* The public booking page, such as a Cal.com event link starting https://. Blank keeps online booking switched off. */
+const BOOKING_LINK = '';
 /* Change to true once the contact form is connected. Until then the page says booking isn’t open yet. */
 const FORM_READY = false;
 /* ------------------------------------------------------------ */
@@ -313,7 +318,11 @@ if (PHONE) $('direct').append('Or ring us on ', link('tel:' + PHONE.replace(/\s/
 if (EMAIL) $('direct').append('Email ', link('mailto:' + EMAIL, EMAIL), '.');
 $('direct').hidden = !PHONE && !EMAIL;
 $('pc').textContent = EMAIL ? `Email ${EMAIL}.` : FORM_READY ? 'Use the form on this page.' : '';
-if (!FORM_READY) { $('form').hidden = $('ask').hidden = true; $('soon').hidden = false; if (PHONE || EMAIL) $('soon').textContent = 'Get in touch and we’ll arrange a free 20-minute chat.'; }
+if (BOOKING_LINK) {
+  $('times').href = BOOKING_LINK; $('slot').hidden = $('pb').hidden = false;
+  $('ask').textContent = 'Pick a time and we’ll ring you for a free 20-minute chat.';
+}
+if (!FORM_READY) { $('form').hidden = true; $('ask').hidden = !BOOKING_LINK; $('soon').hidden = !!BOOKING_LINK; if (PHONE || EMAIL) $('soon').textContent = 'Get in touch and we’ll arrange a free 20-minute chat.'; }
 
 $('form').onsubmit = async e => {
   e.preventDefault(); const f = e.target, s = $('said');
