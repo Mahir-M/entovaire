@@ -1,4 +1,4 @@
-/* Shared by index.html and demo.html. Change a colour here and both pages follow. */
+/* Shared by index.html, work.html and demo.html. Change a colour here and every page follows. */
 :root{color-scheme:light;
  --sky:#cfe7e9;      /* top of each page */
  --teal:#0f4552;     /* dark sections and main buttons */
@@ -22,6 +22,6 @@ nav{display:flex;align-items:center;gap:28px;font-size:17px;font-weight:700;whit
 nav .go{padding:11px 22px;border-radius:99px;background:var(--teal);color:#fff;font-weight:800}nav .go:hover{background:#176274}
 .bubbles{display:flex;flex-direction:column;align-items:flex-start;gap:10px;line-height:1.4}.bubbles>*{max-width:84%;padding:11px 16px;border-radius:18px;background:var(--mist)}.bubbles .ai{background:var(--peach)}.bubbles .me{align-self:flex-end}.bubbles b{display:block;font-size:14px}.pale .bubbles>:not(.ai,.cut),.bubbles.pale>:not(.ai){background:#fff}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-block:22px 28px;border-top:1px solid var(--teal-line);font-size:16px;color:var(--teal-soft)}footer button{min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}
-@media(max-width:600px){nav a:first-child,nav .go span{display:none}nav{gap:20px}.logo{gap:8px;font-size:23px}.logo svg{width:26px}header{gap:14px}nav .go{padding-inline:20px}}
+@media(max-width:600px){nav a:first-child,nav .d,nav .go span{display:none}nav{gap:20px}.logo{gap:8px;font-size:23px}.logo svg{width:26px}header{gap:14px}nav .go{padding-inline:20px}}
 @media(max-width:350px){.logo{font-size:19px}nav{gap:14px}nav .go{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

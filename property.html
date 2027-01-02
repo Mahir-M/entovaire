@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfe7e9">
+<title>Property viewing system | CalmerWeek</title>
+<meta name="claude:search" content="A demo build on the CalmerWeek website: a property viewing system made in GoHighLevel. Visitors pick how a viewing went and see what the system does next, then see its stages, six automations, dashboard and workflow. Soft blue, deep teal and peach.">
+<meta name="description" content="See how a property enquiry can be followed from first message to viewing to decision. A demo build in GoHighLevel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20151%20151%22%20width%3D%22151%22%20height%3D%22151%22%3E%3Crect%20width%3D%22151%22%20height%3D%22151%22%20rx%3D%2234%22%20fill%3D%22%230f4552%22/%3E%3Cpath%20fill%3D%22%23ffa37a%22%20transform%3D%22translate%2829.50%2034.61%29%20scale%282.5556%29%22%20d%3D%22M18%200H36L18%2032H0Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+h1{font-size:clamp(42px,5.2vw,72px);line-height:1}main section{padding-block:80px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding-block:34px 84px}.hero p{margin-top:22px;max-width:25em;font-size:20px}.hero .small{margin-top:14px;font-size:16px}
+.try{padding:32px;border-radius:22px;background:#fff;box-shadow:0 26px 50px #0d364033}.try h2{font-size:28px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.pick button{min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font-weight:700;line-height:1.25;cursor:pointer}.pick button:hover{background:var(--pale)}.pick button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.next{min-height:172px;margin-top:20px;padding:22px 24px;border-radius:14px;background:var(--peach)}.next b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.15}.next p{margin-top:8px;color:var(--ink);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:36px}.steps li{padding-top:20px;border-top:3px solid var(--ink)}.steps h3{margin-bottom:6px;font-size:22px}
+.note{margin-top:12px}.row{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;margin-top:56px}.row h3{font-size:30px;letter-spacing:-.02em}.row p{margin-top:10px;max-width:25em}
+.shot{display:block;width:100%;height:auto;border-radius:20px;background:#fff;box-shadow:0 14px 34px #0d36401f}
+.list{padding:12px 28px}.list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;font-weight:600}.list li+li{border-top:1.5px solid var(--line)}.list span{padding:4px 14px;border:1.5px solid #1f9d61;border-radius:99px;background:#eefbf3;color:#11693d;font-size:15px}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px}.dash li{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:600;line-height:1.25}.dash b{font-size:54px;font-weight:800;line-height:1}
+.map{margin:64px 0 0;padding:40px;border-radius:22px;background:#fff}.from{width:max-content;max-width:100%;margin:0 auto;padding:14px 26px;border-radius:99px;background:var(--teal);color:#fff;font-weight:800}
+.map ul{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -10px}.map li{position:relative;display:grid;gap:22px;padding:56px 10px 0;text-align:center}
+.map li::before{content:"";position:absolute;top:28px;left:0;right:0;height:2px;background:var(--line)}.map li:first-child::before{left:50%}.map li:last-child::before{right:50%}
+.map li>*{position:relative;display:grid;place-items:center;min-height:60px;padding:8px 12px;border-radius:14px;background:var(--pale);line-height:1.25}.map li>b{background:var(--peach)}.map li>*::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:22px;background:var(--line)}.map li>b::before{height:28px}
+.map ul{position:relative}.map ul::before{content:"";position:absolute;top:0;left:50%;width:2px;height:28px;background:var(--line)}figcaption{margin-top:28px;font-size:16px;color:var(--soft);text-align:center}
+.end .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px}
+@media(min-width:861px){header{padding-block:14px}}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:44px}.row h3{font-size:26px}.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:20px 60px}main section{padding-block:60px}}
+@media(max-width:700px){.map{margin-top:48px;padding:24px 16px}.map ul{grid-template-columns:1fr 1fr;gap:28px 12px;margin:24px 0 0}.map li{align-content:start;padding:0;gap:16px;font-size:16px}.map li::before,.map ul::before,.map li>b::before{display:none}.map li>*::before{height:16px}}
+@media(max-width:600px){.list{padding:8px 18px}.dash{grid-template-columns:1fr 1fr;gap:10px;padding:14px}.dash li{padding:14px}.dash b{font-size:44px}.try{padding:22px}.steps{grid-template-columns:minmax(0,1fr);gap:24px}.end .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="sky">
+<header class="in"><a class="logo" href="index.html"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0H36L18 32H0Z" fill="var(--peach)"/></svg>CalmerWeek</a><nav aria-label="Main"><a href="index.html#services">What we do</a><a href="work.html" aria-current="page">Our work</a><a class="d" href="demo.html">Demo</a><a class="go" href="index.html#book">Book<span> a chat</span></a></nav></header>
+<div class="in hero">
+<div>
+<h1>Property viewings</h1>
+<p>A system we built to follow each enquiry from first message to viewing to decision, with reminders when it’s time to chase.</p>
+<p class="small">A demo build in GoHighLevel, tested with made-up enquiries. It hasn’t been used with real customers yet.</p>
+</div>
+<div class="try">
+<h2 id="q">How did the viewing go?</h2>
+<div class="pick" id="pick" role="group" aria-labelledby="q"></div>
+<div class="next" aria-live="polite"><b id="stage">Application started</b><p id="what">The enquiry moves on to the application stage by itself.</p></div>
+</div>
+</div>
+</div>
+
+<main>
+<section class="in">
+<h2>What it does</h2>
+<ol class="steps">
+<li><h3>Someone enquires</h3><p>They get a reply, and the team gets a task to follow up.</p></li>
+<li><h3>A viewing is confirmed</h3><p>The details are sent to them once the team confirms it.</p></li>
+<li><h3>The viewing happens</h3><p>The team is asked to record how it went, and that sets the next step.</p></li>
+<li><h3>A task is due</h3><p>The team gets an alert, then another one a day later.</p></li>
+</ol>
+</section>
+<section class="pale"><div class="in">
+<h2>Inside the system</h2>
+<p class="note">Redrawn from the real GoHighLevel screens so they’re easy to read. The numbers are from testing.</p>
+<div class="row">
+<img class="shot" src="work-property.png" width="1520" height="912" loading="lazy" alt="Coloured columns for each stage, from New Enquiry through Viewing Booked to Application Started, Won and Lost">
+<div><h3>Every enquiry has a place</h3><p>The team can see who’s new, who’s booked and who’s still deciding.</p></div>
+</div>
+<div class="row">
+<ul class="shot list"><li>New enquiry response<span>Published</span></li><li>Viewing confirmation<span>Published</span></li><li>Post-viewing follow-up<span>Published</span></li><li>Viewing outcome routing<span>Published</span></li><li>Overdue follow-up alert<span>Published</span></li><li>Stale lead management<span>Published</span></li></ul>
+<div><h3>Six automations do the chasing</h3><p>They send replies and confirmations, set tasks and flag anything that’s gone quiet.</p></div>
+</div>
+<div class="row">
+<ul class="shot dash"><li>New enquiries<b>0</b></li><li>Viewings booked<b>0</b></li><li>Viewings completed<b>0</b></li><li>Follow-up pending<b>1</b></li><li>Applications started<b>1</b></li><li>Lost opportunities<b>0</b></li></ul>
+<div><h3>One screen for the numbers</h3><p>It shows how many enquiries are at each stage right now.</p></div>
+</div>
+<figure class="map"><p class="from">Viewing outcome recorded</p><ul><li><b>Wants to proceed</b><span>Application started</span><span>Room offer email</span></li><li><b>Needs more information</b><span>Follow up</span><span>Task for the team</span></li><li><b>Undecided</b><span>Follow up</span><span>Follow-up email</span></li><li><b>Not proceeding</b><span>Lost</span><span>Thank-you email</span></li></ul><figcaption>Each outcome, the stage it moves to and what happens next.</figcaption></figure>
+</div></section>
+<section class="end dark"><div class="in"><h2>What would help you?</h2><a class="btn" href="index.html#book">Book a free 20-minute chat</a></div></section>
+</main>
+<footer class="dark"><div class="in">CalmerWeek. Manchester and London.</div></footer>
+<script>
+{
+// What the real build does with each viewing outcome.
+const quiet = 'If nothing has changed after five days, it sends one last follow-up email and asks the team to review it.';
+const routes = [
+  ['They want it', 'Application started', 'The enquiry moves on to the application stage by itself.'],
+  ['They need more information', 'Follow up', quiet],
+  ['They’re undecided', 'Follow up', quiet],
+  ['They don’t want it', 'Closed', 'The enquiry is marked as lost, so nobody keeps chasing it.']
+];
+const pick = document.getElementById('pick');
+const show = n => {
+  document.getElementById('stage').textContent = routes[n][1]; document.getElementById('what').textContent = routes[n][2];
+  [...pick.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+};
+routes.forEach((r, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = r[0]; b.onclick = () => show(i); pick.append(b); });
+show(0);
+}
+</script>
+</body>
+</html>

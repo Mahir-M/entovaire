@@ -3,11 +3,17 @@
 A short website in plain HTML, with no build step.
 
 - `index.html` is the home page.
+- `work.html` is the Our work page. Each project is one `<section>` with a picture and a few words.
+- `property.html` is the short page about the property viewing demo build. Its tile picture is `work-property.png`, redrawn from the GoHighLevel pipeline screenshot. It is a demo, so do not describe it as client work.
 - `demo.html` is the Demo page in the menu.
-- `site.css` holds the colours and the parts both pages share. Change a colour there and both pages follow.
+- `site.css` holds the colours and the parts the pages share. Change a colour there and every page follows.
 - `dentist-demo.mp4` is the video on it, and `dentist-demo.jpg` is the still picture shown before it plays.
 
 To change the video, replace `dentist-demo.mp4` and keep the name. If the words in the video change, update the written call in `demo.html` too.
+
+## Adding to the Our work page
+
+Only add a business once its owner has agreed. Only add a quote if it is real, and say so if the person is related to us.
 
 ## Before sharing it
 
